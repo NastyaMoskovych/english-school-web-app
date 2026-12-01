@@ -1,0 +1,84 @@
+<div class="fc">
+  <div
+    class="fc__bar"
+    role="progressbar"
+    [attr.aria-valuenow]="index + 1"
+    [attr.aria-valuemax]="deck.length"
+  >
+    <span class="fc__bar-fill" [style.width.%]="progress"></span>
+  </div>
+  <p class="fc__count">{{ index + 1 }} / {{ deck.length }}</p>
+
+  @if (card; as c) {
+    <div class="fc__stage">
+      <button
+        type="button"
+        class="fc__nav"
+        aria-label="Previous"
+        [disabled]="index === 0"
+        (click)="go(-1)"
+      >
+        <app-icon name="back" />
+      </button>
+
+      <button
+        type="button"
+        class="fc__card"
+        [class.fc__card--back]="flipped"
+        (click)="flip()"
+      >
+        <span class="fc__side">
+          {{
+            flipped
+              ? ('practice.flashcards.answer' | translate)
+              : ('practice.flashcards.question' | translate)
+          }}
+        </span>
+        <span class="fc__text">{{
+          flipped ? c.correctAnswer : c.question
+        }}</span>
+        <span class="fc__tap">{{ 'practice.flashcards.tap' | translate }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="fc__nav"
+        aria-label="Next"
+        [disabled]="index + 1 >= deck.length"
+        (click)="go(1)"
+      >
+        <app-icon name="chevron" />
+      </button>
+    </div>
+
+    <div class="fc__actions">
+      <button type="button" class="fc__btn" (click)="shuffle()">
+        <app-icon name="shuffle" size="18" />
+        {{ 'practice.flashcards.shuffle' | translate }}
+      </button>
+      <button type="button" class="fc__btn" (click)="flip()">
+        <app-icon name="flip" size="18" />
+        {{ 'practice.flashcards.flip' | translate }}
+      </button>
+      <button
+        type="button"
+        class="fc__btn fc__btn--again"
+        (click)="mark(false)"
+      >
+        {{ 'practice.flashcards.again' | translate }}
+      </button>
+      <button type="button" class="fc__btn fc__btn--know" (click)="mark(true)">
+        <app-icon name="check" size="18" />
+        {{ 'practice.flashcards.know' | translate }}
+      </button>
+    </div>
+
+    @if (allMarked) {
+      <div class="fc__finish">
+        <button type="button" class="submit-btn" (click)="finish()">
+          {{ 'practice.flashcards.finish' | translate }}
+        </button>
+      </div>
+    }
+  }
+</div>

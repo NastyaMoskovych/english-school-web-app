@@ -1,4 +1,5 @@
 import { AsyncPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,7 +7,6 @@ import {
   inject,
 } from '@angular/core';
 import {
-  CardMenuItemComponent,
   DropdownComponent,
   DropdownOption,
   LoaderComponent,
@@ -36,7 +36,7 @@ import { LessonsService } from '../../services';
     PageLayoutComponent,
     TranslateModule,
     AsyncPipe,
-    CardMenuItemComponent,
+    RouterLink,
     LoaderComponent,
     DropdownComponent,
     DropdownOptionsPipe,
@@ -54,6 +54,12 @@ export class LearnComponent {
   private selectedLevel: EnglishLevel;
 
   levelsOptions: DropdownOption[];
+
+  progress$ = new BehaviorSubject<{ done: number; total: number }>({
+    done: 0,
+    total: 0,
+  });
+  lessonNumbers: Record<string, number> = {};
 
   selectedLevel$ = new BehaviorSubject<DropdownOption | null>(null);
   selectedStatus$ = new BehaviorSubject<DropdownOption>({
@@ -116,6 +122,13 @@ export class LearnComponent {
         }
 
         this.setSelectedStatus(lessons);
+        this.lessonNumbers = Object.fromEntries(
+          lessons.map(({ id }, idx) => [id, idx + 1]),
+        );
+        this.progress$.next({
+          done: lessons.filter((lesson) => lesson.completed).length,
+          total: lessons.length,
+        });
 
         return lessons;
       }),

@@ -16,3 +16,5 @@ export * from './quiz-journey/quiz-journey.component';
 export * from './snackbar/snackbar.component';
 export * from './tabs/tab/tab.component';
 export * from './tabs/tabs.component';
+export * from './icon/icon.component';
+export * from './student-shell/student-shell.component';

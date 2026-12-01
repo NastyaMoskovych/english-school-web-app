@@ -1,19 +1,48 @@
 :root {
-  --palette-primary-color-1: #A1D5EB;
-  --palette-primary-color-2: #EBFCFF;
-  --palette-primary-color-3: #E6F4F1;
-  --palette-primary-color-4: #E3F2FF;
-  --palette-primary-color-5: #EFFBFF;
-  --palette-primary-color-6: #e4e4e4;
+  /* FluentUp brand */
+  --fu-deep-teal: #073F49;
+  --fu-turquoise: #14BFA5;
+  --fu-lime: #B7E943;
+  --fu-mint: #E4F7F1;
 
-  --palette-secondary-color-1: #497D91;
-  --palette-secondary-color-2: #92BADF;
-  --palette-secondary-color-3: #344A53;
-  --palette-secondary-color-4: #002E40;
+  /* Extensions (white on turquoise fails contrast: use deep teal text on it) */
+  --fu-teal-text: #0A7A69;
+  --fu-text-muted: #4F6569;
+  --fu-try-again: #A8431F;
+  --fu-try-again-bg: #FFF1E6;
+  --fu-success: #1F7A45;
+  --fu-success-bg: #E1F2E7;
+  --fu-ai: #6A4BC4;
+  --fu-ai-bg: #EFEAFB;
 
-  --palette-tertiary-color-1: #984800;
+  /* Roles */
+  --fu-font-head: 'Montserrat Variable', 'Montserrat', sans-serif;
+  --fu-font-body: 'Manrope Variable', 'Manrope', sans-serif;
+  /* Button states: lighter on hover/press, never inverted */
+  --fu-btn-hover: #0D5766;
+  --fu-btn-active: #1B6F80;
+  --fu-radius-card: 20px;
+  --fu-radius-btn: 999px;
 
-  --primary-box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-  --secondary-box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
-  --tertiary-box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  /* Legacy names kept so existing components pick up the new brand */
+  --palette-primary-color-1: #FFFFFF;
+  --palette-primary-color-2: #FFFFFF;
+  --palette-primary-color-3: #E4F7F1;
+  --palette-primary-color-4: #F4FBF8;
+  --palette-primary-color-5: #FFFFFF;
+  --palette-primary-color-6: #D5E6E2;
+
+  --palette-secondary-color-1: #0A7A69;
+  --palette-secondary-color-2: #14BFA5;
+  --palette-secondary-color-3: #4F6569;
+  --palette-secondary-color-4: #073F49;
+
+  /* Main action colour: deep teal with white text. Lime is for accents only. */
+  --palette-tertiary-color-1: #073F49;
+  --palette-on-tertiary: #FFFFFF;
+  --palette-accent-lime: #B7E943;
+
+  --primary-box-shadow: rgba(7, 63, 73, 0.12) 0px 7px 29px 0px;
+  --secondary-box-shadow: rgba(7, 63, 73, 0.2) 0px 1px 2px 0px, rgba(7, 63, 73, 0.1) 0px 1px 3px 1px;
+  --tertiary-box-shadow: rgba(7, 63, 73, 0.3) 0px 5px 15px;
 }

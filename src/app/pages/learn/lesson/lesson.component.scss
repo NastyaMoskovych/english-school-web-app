@@ -1,24 +1,35 @@
 .lesson {
   padding-bottom: 24px;
 
-  &__content {
-    background-color: var(--palette-primary-color-5);
-    box-shadow: var(--primary-box-shadow);
+  &__layout {
+    align-items: start;
+    display: grid;
     gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
     margin-top: 24px;
-    padding: 24px;
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__content {
+    background-color: #fff;
+    border: 1.5px solid #d5e6e2;
+    border-radius: var(--fu-radius-card);
+    padding: 32px;
 
     quill-view-html {
-      flex: 1 1 60%;
-    }
+      color: var(--fu-deep-teal);
+      font-size: 17px;
+      line-height: 1.6;
 
-    img {
-      flex: 1 1 40%;
-      overflow: auto;
-      margin: 0 auto;
-      position: sticky;
-      top: 100px;
-      max-width: 100%;
+      ::ng-deep .ql-editor {
+        font-family: var(--fu-font-body);
+        padding: 0;
+      }
     }
   }
 
@@ -32,5 +43,41 @@
   app-quiz-journey {
     display: block;
     margin-top: 24px;
+  }
+}
+
+
+.lesson {
+  &__practice {
+    margin: 0 auto;
+    max-width: 800px;
+  }
+
+  &__hub {
+    align-items: center;
+    background: var(--fu-deep-teal);
+    border-radius: var(--fu-radius-card);
+    color: #fff;
+    display: flex;
+    gap: 16px;
+    padding: 20px 24px;
+    text-decoration: none;
+
+    span {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    small {
+      color: #bfe0da;
+    }
+  }
+
+  &__test-title {
+    color: var(--fu-deep-teal);
+    font-family: var(--fu-font-head);
+    font-size: 22px;
+    margin: 28px 0 16px;
   }
 }

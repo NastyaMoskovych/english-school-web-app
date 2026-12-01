@@ -118,40 +118,68 @@
     }
   },
   "home": {
-    "primaryBanner": {
-      "title": "Join our sсhool now!",
-      "subtitle": "Make your studying easier with us",
-      "button": "Become a Student",
-      "button2": "My Account"
+    "hero": {
+      "subtitle": "Find your level, see what to improve and get personal support from your AI buddy.",
+      "start": "Start learning",
+      "check": "Check your level",
+      "account": "My account",
+      "floatXp": "+20 XP",
+      "floatStreak": "5-day streak",
+      "sloganLime": "Level up",
+      "sloganWhite": "your English",
+      "freeTitle": "Free",
+      "freeSub": "for teenagers"
     },
-    "secondaryBanner": {
-      "title": "Test your English level",
-      "subtitle": "Take our level check to assess your proficiency",
-      "button": "Start the test"
+    "level": {
+      "title": "Find your level",
+      "subtitle": "Take the test and see where you are on the A1 to C2 scale, and where you can go next.",
+      "button": "Check your level"
     },
-    "mainBlock": {
-      "mainInformation": {
-        "title": "Learn English together with us",
-        "subtitle": "Why should you study English?",
-        "text": "It's a great skill that connects you with people worldwide and opens up exciting job opportunities. The best part is, it's not as hard as you might think – in fact, it can be a lot of fun! Discover the importance of English. It's the key to global communication and amazing career prospects. The best news is, learning it is an enjoyable journey."
+    "how": {
+      "titleStart": "Small steps,",
+      "titleHighlight": "big progress",
+      "step1": {
+        "title": "Check your level",
+        "text": "A short test shows where you are on the A1–C2 scale."
       },
-      "statistics": {
-        "tasks": "Tasks",
-        "students": "Students",
-        "feedbacks": "Positive feedbacks"
+      "step2": {
+        "title": "Learn at your own pace",
+        "text": "Pick lessons with theory, video and quizzes for your level."
       },
-      "bannerInformation": {
-        "title1": "Global Communication",
-        "text1": "English is one of the most widely spoken languages globally, making it a crucial tool for international communication. Learning English allows you to converse with people from diverse backgrounds and cultures, breaking down language barriers and fostering global connections.",
-
-        "title2": "Enhanced Career Opportunities",
-        "text2": "English proficiency is often a requirement for many job opportunities, especially in multinational companies and industries like technology, business, and tourism. Mastering English can open up a world of career possibilities, increase your employability, and potentially lead to higher-paying jobs.",
-
-        "title3": "Academic Advancement",
-        "text3": "Many of the world's top universities and educational institutions use English as the medium of instruction. Learning English can open doors to higher education and research opportunities, enabling you to pursue advanced degrees and gain valuable academic experiences."
+      "step3": {
+        "title": "Level up",
+        "text": "Earn XP, keep your streak and celebrate every step."
       },
-      "quote": "The limits of my language means the limits of my world.",
+      "intro": "Earn XP for every lesson, keep your daily streak and collect badges. Even a small win brings you closer to your next level."
+    },
+    "ai": {
+      "titleStart": "Your friendly",
+      "titleHighlight": "AI buddy",
+      "text": "Stuck on a question? Get a simple explanation at your level, right when you need it.",
+      "example": "Not quite! Let's figure it out together: after she, he and it we add -s to the verb.",
+      "note": "AI help is available in lessons and after tests, but not during the level check.",
+      "question": "She go to school every day."
+    },
+    "quote": {
+      "text": "The limits of my language mean the limits of my world.",
       "author": "Ludwig Wittgenstein, Austrian-British philosopher"
+    },
+    "cta": {
+      "title": "Ready for your next challenge?",
+      "subtitle": "You've got this. Start with one small step.",
+      "learn": "Go to lessons"
+    },
+    "journey": {
+      "floatLevel": "Next level: B1",
+      "floatBadge": "New badge!",
+      "floatGoal": "Daily goal done"
+    },
+    "stats": {
+      "title": "Learn English with us",
+      "intro": "It connects you with people around the world and opens up new opportunities. And it's not as hard as it seems.",
+      "levels": "Levels, A1 to C2",
+      "lessons": "Lessons",
+      "tasks": "Practice tasks"
     }
   },
   "header": {
@@ -317,9 +345,155 @@
     "tabs": {
       "content": "Lesson",
       "quiz": "Quiz"
+    },
+    "progress": "{{done}} of {{total}} lessons completed",
+    "card": {
+      "lesson": "Lesson {{n}}",
+      "start": "Start lesson",
+      "review": "Review lesson",
+      "done": "Completed"
     }
   },
   "quizJourney": {
     "submitBtn": "Finish test"
+  },
+  "practice": {
+    "soon": "Soon",
+    "hubTitle1": "Practise",
+    "hubTitle2": "the topic",
+    "hubLead": "Lesson: {{ lesson }}. Choose how you want to practise.",
+    "noLesson": "No lessons available yet.",
+    "noItems": "There are no practice cards for this lesson yet.",
+    "testTitle": "Lesson test",
+    "testSub": "Pass it to complete the lesson",
+    "activities": {
+      "flashcards": {
+        "title": "Flashcards",
+        "sub": "Learn and recall key rules"
+      },
+      "quiz": {
+        "title": "Quiz",
+        "sub": "Test your knowledge with questions"
+      },
+      "match": {
+        "title": "Match",
+        "sub": "Connect words and meanings"
+      },
+      "fill": {
+        "title": "Fill in the blanks",
+        "sub": "Complete sentences with the right word"
+      },
+      "write": {
+        "title": "Write",
+        "sub": "Practise by writing your own sentences"
+      },
+      "speak": {
+        "title": "Speak",
+        "sub": "Use the topic in a short speaking task"
+      }
+    },
+    "flashcards": {
+      "question": "Question",
+      "answer": "Answer",
+      "tap": "Tap the card to flip",
+      "shuffle": "Shuffle",
+      "flip": "Flip",
+      "know": "I know this",
+      "again": "Need more practice",
+      "finish": "Finish"
+    },
+    "quiz": {
+      "correct": "Correct",
+      "incorrect": "Incorrect",
+      "right": "Correct! Well done.",
+      "wrong": "Not quite. The correct answer is: {{ answer }}",
+      "reread": "Read the lesson again",
+      "needHint": "Need a hint?",
+      "hint": "Give me a hint",
+      "explainBtn": "Explain my mistake",
+      "explain": "The correct answer is \"{{ answer }}\". Compare it with the examples in the lesson.",
+      "retry": "Try again",
+      "next": "Next",
+      "finish": "See results"
+    },
+    "results": {
+      "great": "Great job!",
+      "good": "Good effort!",
+      "keepGoing": "Keep going!",
+      "score": "You scored {{ correct }} out of {{ total }}",
+      "next": "What's next?",
+      "nextText": "Review the items you missed and try another practice mode.",
+      "again": "Practise again",
+      "other": "Try another mode",
+      "review": "Review your mistakes",
+      "retryMistakes": "Practise only these"
+    }
+  },
+  "shell": {
+    "nav": {
+      "home": "Home",
+      "learning": "My learning",
+      "practice": "Practice",
+      "progress": "My progress",
+      "profile": "My profile",
+      "about": "About FluentUp"
+    }
+  },
+  "dashboard": {
+    "hi": "Hi,",
+    "subtitle": "Ready to level up your English today?",
+    "noLevel": {
+      "title": "Find your level first",
+      "text": "Take a short test and we will pick lessons that fit you.",
+      "cta": "Check your level"
+    },
+    "continue": {
+      "text": "Pick up where you stopped and keep your streak going.",
+      "cta": "Continue lesson"
+    },
+    "allDone": {
+      "title": "All lessons done at this level",
+      "text": "Great work! Review lessons or practise again to keep your skills sharp.",
+      "cta": "Open my learning"
+    },
+    "practice": {
+      "title1": "Practise",
+      "title2": "the topic",
+      "lead": "Choose a format and build your skills."
+    },
+    "plan": {
+      "title": "Your learning plan",
+      "check": "Check your level",
+      "learn": "Learn the topic",
+      "practise": "Practise",
+      "track": "Track progress"
+    },
+    "progress": {
+      "title": "Your progress",
+      "streak": "day streak",
+      "lessons": "lessons",
+      "accuracy": "accuracy",
+      "more": "See all progress"
+    },
+    "next": {
+      "title": "Next in your plan"
+    }
+  },
+  "progress": {
+    "title": "My progress",
+    "noLevel": "Take the level test to start tracking your progress.",
+    "level": "Current level",
+    "levelDone": "{{ done }} of {{ total }} lessons completed",
+    "lessonsTitle": "{{ level }} lessons",
+    "open": "Not completed",
+    "improve": "Practice accuracy by lesson",
+    "improveHint": "Lessons in red are worth another round of practice.",
+    "history": "Practice history",
+    "noPractice": "No practice yet. Try flashcards or a quiz."
+  },
+  "lesson": {
+    "practiceTitle": "Practise this lesson",
+    "practiceSub": "Flashcards, quiz and more",
+    "testTitle": "Lesson test"
   }
 }

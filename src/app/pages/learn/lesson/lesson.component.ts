@@ -7,8 +7,9 @@ import {
   ViewChild,
   inject,
 } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
+  IconComponent,
   IframeVideoComponent,
   LoaderComponent,
   PageLayoutComponent,
@@ -40,6 +41,8 @@ import {
     TabComponent,
     TabsComponent,
     QuizJourneyComponent,
+    RouterLink,
+    IconComponent,
     LessonQuizResultsModalComponent,
   ],
   templateUrl: './lesson.component.html',

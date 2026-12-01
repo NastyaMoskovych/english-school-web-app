@@ -185,7 +185,7 @@ export class AuthService {
       });
     }
 
-    this.router.navigate(['/my-account']);
+    this.router.navigate(['/dashboard']);
   }
 
   public signOut(): Promise<void> {

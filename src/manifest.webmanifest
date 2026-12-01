@@ -1,8 +1,8 @@
 {
-  "name": "English School",
-  "short_name": "English School",
-  "theme_color": "#EBFCFF",
-  "background_color": "#A1D5EB",
+  "name": "FluentUp",
+  "short_name": "FluentUp",
+  "theme_color": "#E4F7F1",
+  "background_color": "#E4F7F1",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",

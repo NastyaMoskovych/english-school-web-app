@@ -1,11 +1,18 @@
-<app-header
-  (signOut)="authService.signOut()"
-  [user]="user$ | async"
-></app-header>
+@if (studentShell$ | async) {
+  <app-student-shell [user]="user$ | async" (signOut)="authService.signOut()">
+    <router-outlet></router-outlet>
+    <app-snackbar></app-snackbar>
+  </app-student-shell>
+} @else {
+  <app-header
+    (signOut)="authService.signOut()"
+    [user]="user$ | async"
+  ></app-header>
 
-<main>
-  <router-outlet></router-outlet>
-  <app-snackbar></app-snackbar>
-</main>
+  <main>
+    <router-outlet></router-outlet>
+    <app-snackbar></app-snackbar>
+  </main>
 
-<app-footer [user]="user$ | async"></app-footer>
+  <app-footer [user]="user$ | async"></app-footer>
+}

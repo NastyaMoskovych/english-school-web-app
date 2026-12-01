@@ -7,13 +7,19 @@
         margin: 0 6px;
 
         a {
-          color: var(--palette-secondary-color-3);
-          font-weight: 600;
+          color: var(--fu-deep-teal);
+          font-family: var(--fu-font-head);
+          font-size: 14px;
+          font-weight: 700;
+          letter-spacing: .08em;
           text-decoration: none;
           text-transform: uppercase;
 
           &:hover {
             text-decoration: underline;
+            text-decoration-color: var(--palette-accent-lime);
+            text-decoration-thickness: 3px;
+            text-underline-offset: 6px;
           }
         }
       }
@@ -32,6 +38,8 @@
   }
 
   &__copyright {
+    color: var(--fu-text-muted);
+    font-size: 14px;
     padding: 12px 0;
   }
 }

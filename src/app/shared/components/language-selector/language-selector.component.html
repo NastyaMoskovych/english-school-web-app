@@ -1,17 +1,16 @@
-<button class="language-selector" (click)="onChangeLanguage($event)">
-  <img
-    [title]="
-      selectedLanguage === 'uk' ? 'Change to English' : 'Перейти на українську'
+<div class="language-selector" role="group" aria-label="Language / Мова">
+  <button
+    *ngFor="let language of languages"
+    type="button"
+    class="language-selector__option"
+    [class.language-selector__option--active]="
+      (current$ | async) === language.code
     "
-    [ngSrc]="
-      'assets/images/' +
-      (selectedLanguage === 'uk' ? 'eng-flag.png' : 'ukraine-flag.svg')
-    "
-    alt=""
-    [height]="size"
-    [width]="size"
-  />
-  <p *ngIf="withText">
-    {{ 'languageSelector.changeLang' | translate }}
-  </p>
-</button>
+    [attr.aria-pressed]="(current$ | async) === language.code"
+    [attr.lang]="language.code"
+    [title]="language.name"
+    (click)="onChangeLanguage(language.code, $event)"
+  >
+    {{ language.label }}
+  </button>
+</div>

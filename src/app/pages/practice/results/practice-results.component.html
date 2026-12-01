@@ -1,0 +1,80 @@
+<div class="res">
+  <section class="res__hero">
+    <div class="res__photo">
+      <img
+        ngSrc="assets/images/fluentup/girl-celebrate.webp"
+        width="260"
+        height="260"
+        alt=""
+      />
+    </div>
+    <div class="res__score">
+      <h2 class="res__title">{{ titleKey | translate }}</h2>
+      <p class="res__sub">
+        {{
+          'practice.results.score'
+            | translate: { correct: summary.correct, total: summary.total }
+        }}
+      </p>
+    </div>
+    <div class="res__ring" role="img" [attr.aria-label]="percent + '%'">
+      <svg viewBox="0 0 120 120" width="140" height="140">
+        <circle
+          cx="60"
+          cy="60"
+          r="52"
+          fill="none"
+          stroke="#dcebe6"
+          stroke-width="12"
+        />
+        <circle
+          cx="60"
+          cy="60"
+          r="52"
+          fill="none"
+          stroke="#1f7a45"
+          stroke-width="12"
+          stroke-linecap="round"
+          transform="rotate(-90 60 60)"
+          [attr.stroke-dasharray]="circumference"
+          [attr.stroke-dashoffset]="offset"
+        />
+      </svg>
+      <span class="res__percent">{{ percent }}%</span>
+    </div>
+  </section>
+
+  <section class="res__next">
+    <div>
+      <h3>{{ 'practice.results.next' | translate }}</h3>
+      <p>{{ 'practice.results.nextText' | translate }}</p>
+    </div>
+    <div class="res__buttons">
+      <button type="button" class="submit-btn" (click)="again.emit()">
+        {{ 'practice.results.again' | translate }}
+      </button>
+      <button type="button" class="ghost-btn" (click)="otherMode.emit()">
+        {{ 'practice.results.other' | translate }}
+      </button>
+    </div>
+  </section>
+
+  @if (summary.mistakes.length) {
+    <section class="res__review">
+      <div class="res__review-head">
+        <h3>{{ 'practice.results.review' | translate }}</h3>
+        <button type="button" class="ghost-btn" (click)="retryMistakes.emit()">
+          {{ 'practice.results.retryMistakes' | translate }}
+        </button>
+      </div>
+      <ul>
+        @for (item of summary.mistakes; track item.id) {
+          <li>
+            <span>{{ item.question }}</span>
+            <strong>{{ item.correctAnswer }}</strong>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>

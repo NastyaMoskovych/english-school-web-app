@@ -1,0 +1,229 @@
+.qp {
+  margin: 0 auto;
+  max-width: 920px;
+
+  &__bar {
+    background: #dcebe6;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  &__bar-fill {
+    background: var(--fu-lime);
+    border-radius: 999px;
+    display: block;
+    height: 100%;
+    transition: width 0.3s;
+  }
+
+  &__count {
+    color: var(--fu-text-muted);
+    font-size: 14px;
+    font-weight: 700;
+    margin: 10px 0 20px;
+    text-align: right;
+  }
+
+  &__layout {
+    align-items: start;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  &__card,
+  &__help {
+    background: #fff;
+    border: 1.5px solid #d5e6e2;
+    border-radius: var(--fu-radius-card);
+    padding: 28px;
+  }
+
+  &__question {
+    color: var(--fu-deep-teal);
+    font-family: var(--fu-font-head);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 24px;
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__option {
+    align-items: center;
+    background: #fff;
+    border: 2px solid #d5e6e2;
+    border-radius: 14px;
+    color: var(--fu-deep-teal);
+    cursor: pointer;
+    display: flex;
+    font-family: var(--fu-font-body);
+    font-size: 17px;
+    font-weight: 600;
+    gap: 14px;
+    padding: 14px 16px;
+    text-align: left;
+
+    &:hover:not(:disabled) {
+      border-color: var(--fu-turquoise);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--fu-turquoise);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &--right {
+      background: var(--fu-success-bg);
+      border-color: var(--fu-success);
+      color: var(--fu-success);
+    }
+
+    &--wrong {
+      background: var(--fu-try-again-bg);
+      border-color: var(--fu-try-again);
+    }
+  }
+
+  &__letter {
+    align-items: center;
+    background: var(--fu-mint);
+    border-radius: 50%;
+    display: flex;
+    flex: none;
+    font-weight: 800;
+    height: 30px;
+    justify-content: center;
+    width: 30px;
+  }
+
+  &__text {
+    flex: 1;
+  }
+
+  &__tag {
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  &__feedback {
+    background: var(--fu-success-bg);
+    border-radius: 14px;
+    color: var(--fu-success);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 20px;
+    padding: 14px 16px;
+
+    &--wrong {
+      background: var(--fu-try-again-bg);
+      color: var(--fu-try-again);
+    }
+
+    a {
+      color: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+  }
+
+  &__help {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  &__help-title {
+    align-items: center;
+    color: var(--fu-deep-teal);
+    display: flex;
+    font-family: var(--fu-font-head);
+    font-weight: 700;
+    gap: 8px;
+    margin: 0;
+  }
+
+  &__hint {
+    background: var(--fu-mint);
+    border-radius: 12px;
+    color: var(--fu-deep-teal);
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    padding: 10px 14px;
+  }
+
+  &__help-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__help-btn {
+    background: #fff;
+    border: 1.5px solid #d5e6e2;
+    border-radius: 999px;
+    color: var(--fu-deep-teal);
+    cursor: pointer;
+    font-family: var(--fu-font-body);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 16px;
+
+    &:hover:not(:disabled) {
+      border-color: var(--fu-turquoise);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+  }
+
+  &__footer {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+
+    .submit-btn {
+      align-items: center;
+      display: inline-flex;
+      gap: 8px;
+    }
+
+    .submit-btn:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .qp {
+    &__layout {
+      grid-template-columns: 1fr;
+    }
+
+    &__card {
+      padding: 20px;
+    }
+
+    &__question {
+      font-size: 20px;
+    }
+  }
+}

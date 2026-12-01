@@ -4,42 +4,88 @@
 >
   <div class="learn">
     @if (lessons$ | async; as lessons) {
-      <div class="learn__filters">
-        @if (selectedLevel$ | async; as selectedLevel) {
-          <app-dropdown
-            (selectEvent)="onLevelSelect($event)"
-            backgroundColor="var(--palette-primary-color-4)"
-            class="w-100"
-            [options]="levelsOptions"
-            [placeholder]="'learn.lessons.levelsFilter' | translate"
-            [selectedOption]="selectedLevel"
-          />
+      <div class="learn__top">
+        @if (progress$ | async; as progress) {
+          <div class="learn__progress">
+            <p class="learn__progress-text">
+              {{
+                'learn.progress'
+                  | translate: { done: progress.done, total: progress.total }
+              }}
+            </p>
+            <div
+              class="learn__bar"
+              role="progressbar"
+              [attr.aria-valuenow]="progress.done"
+              [attr.aria-valuemax]="progress.total"
+            >
+              <span
+                class="learn__bar-fill"
+                [style.width.%]="
+                  progress.total ? (progress.done / progress.total) * 100 : 0
+                "
+              ></span>
+            </div>
+          </div>
         }
 
-        <app-dropdown
-          (selectEvent)="onStatusSelect($event)"
-          backgroundColor="var(--palette-primary-color-4)"
-          class="w-100"
-          [options]="'general.dropdown.statuses' | translate | dropdownOptions"
-          [placeholder]="'learn.lessons.statusesFilter' | translate"
-          [selectedOption]="selectedStatus$ | async"
-        />
+        <div class="learn__filters">
+          @if (selectedLevel$ | async; as selectedLevel) {
+            <app-dropdown
+              (selectEvent)="onLevelSelect($event)"
+              backgroundColor="#fff"
+              class="w-100"
+              [options]="levelsOptions"
+              [placeholder]="'learn.lessons.levelsFilter' | translate"
+              [selectedOption]="selectedLevel"
+            />
+          }
+
+          <app-dropdown
+            (selectEvent)="onStatusSelect($event)"
+            backgroundColor="#fff"
+            class="w-100"
+            [options]="
+              'general.dropdown.statuses' | translate | dropdownOptions
+            "
+            [placeholder]="'learn.lessons.statusesFilter' | translate"
+            [selectedOption]="selectedStatus$ | async"
+          />
+        </div>
       </div>
 
       <div
-        class="learn__lessons flex-box flex-box-mobile flex-wrap align-items-stretch justify-content-center"
+        class="learn__lessons"
         [class.learn__lessons--empty]="!lessons.length"
       >
         @for (lesson of lessons; track lesson.id) {
-          <app-card-menu-item
-            [class.completed]="lesson.completed"
-            [menuItem]="{
-              background: 'url(' + lesson.imageURL + ') no-repeat top/cover',
-              title: lesson.title,
-              icon: 'play_lesson',
-              url: ['/learn', lesson.id],
-            }"
-          />
+          <a
+            class="lesson-card"
+            [class.lesson-card--done]="lesson.completed"
+            [routerLink]="['/learn', lesson.id]"
+          >
+            <div class="lesson-card__meta">
+              <span class="lesson-card__number">{{
+                lessonNumbers[lesson.id]
+              }}</span>
+              <span class="lesson-card__level">{{ lesson.level }}</span>
+            </div>
+            <h2 class="lesson-card__title">{{ lesson.title }}</h2>
+            <p class="lesson-card__foot">
+              @if (lesson.completed) {
+                <span class="lesson-card__done">
+                  ✓ {{ 'learn.card.done' | translate }}
+                </span>
+              }
+              <span class="lesson-card__cta">
+                {{
+                  (lesson.completed ? 'learn.card.review' : 'learn.card.start')
+                    | translate
+                }}
+                →
+              </span>
+            </p>
+          </a>
         } @empty {
           <app-notification [message]="emptyResultsMessage" class="w-100" />
         }

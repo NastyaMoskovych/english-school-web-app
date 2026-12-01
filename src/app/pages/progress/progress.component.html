@@ -1,0 +1,105 @@
+<div class="prog">
+  <h1>{{ 'progress.title' | translate }}</h1>
+
+  @if (loading) {
+    <app-loader />
+  } @else if (!level) {
+    <p class="prog__empty">
+      {{ 'progress.noLevel' | translate }}
+      <a routerLink="/level-check">{{ 'dashboard.noLevel.cta' | translate }}</a>
+    </p>
+  } @else {
+    <div class="prog__stats">
+      <section class="box">
+        <small>{{ 'progress.level' | translate }}</small>
+        <strong>{{ level }}</strong>
+        <div class="bar"><span [style.width.%]="percent"></span></div>
+        <small>{{
+          'progress.levelDone'
+            | translate: { done: done, total: lessons.length }
+        }}</small>
+      </section>
+      <section class="box">
+        <app-icon name="trophy" size="26" />
+        <strong>{{ done }}</strong>
+        <small>{{ 'dashboard.progress.lessons' | translate }}</small>
+      </section>
+      <section class="box">
+        <app-icon name="target" size="26" />
+        <strong>{{ accuracy === null ? '—' : accuracy + '%' }}</strong>
+        <small>{{ 'dashboard.progress.accuracy' | translate }}</small>
+      </section>
+      <section class="box">
+        <app-icon name="bolt" size="26" />
+        <strong>{{ streak }}</strong>
+        <small>{{ 'dashboard.progress.streak' | translate }}</small>
+      </section>
+    </div>
+
+    <div class="prog__cols">
+      <section class="panel">
+        <h2>{{ 'progress.lessonsTitle' | translate: { level: level } }}</h2>
+        <ul class="list">
+          @for (lesson of lessons; track lesson.id) {
+            <li>
+              <span class="mark" [class.mark--done]="lesson.completed">
+                @if (lesson.completed) {
+                  <app-icon name="check" size="14" />
+                }
+              </span>
+              <a [routerLink]="['/learn', lesson.id]">{{ lesson.title }}</a>
+              <em>{{
+                (lesson.completed ? 'learn.card.done' : 'progress.open')
+                  | translate
+              }}</em>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="panel">
+        <h2>{{ 'progress.improve' | translate }}</h2>
+        @if (!stats.length) {
+          <p class="prog__empty">{{ 'progress.noPractice' | translate }}</p>
+        } @else {
+          <ul class="list">
+            @for (s of stats; track s.lesson.id) {
+              <li class="list__bar">
+                <a [routerLink]="['/practice', s.lesson.id]">{{
+                  s.lesson.title
+                }}</a>
+                <div class="bar" [class.bar--low]="s.accuracy < 70">
+                  <span [style.width.%]="s.accuracy"></span>
+                </div>
+                <b>{{ s.accuracy }}%</b>
+              </li>
+            }
+          </ul>
+          @if (toImprove.length) {
+            <p class="prog__hint">{{ 'progress.improveHint' | translate }}</p>
+          }
+        }
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>{{ 'progress.history' | translate }}</h2>
+      @if (!history.length) {
+        <p class="prog__empty">{{ 'progress.noPractice' | translate }}</p>
+      } @else {
+        <ul class="list">
+          @for (h of history; track h.at) {
+            <li class="list__hist">
+              <span>{{ title(h.lessonId) }}</span>
+              <em>{{
+                'practice.activities.' + h.mode + '.title' | translate
+              }}</em>
+              <b>{{ h.correct }}/{{ h.total }}</b>
+              <small>{{ h.at | date: 'dd.MM HH:mm' }}</small>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+</div>

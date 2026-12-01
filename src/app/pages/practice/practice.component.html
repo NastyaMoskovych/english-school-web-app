@@ -1,0 +1,108 @@
+<div class="practice">
+  @if (loading) {
+    <app-loader />
+  } @else if (!lesson) {
+    <p class="practice__empty">{{ 'practice.noLesson' | translate }}</p>
+  } @else {
+    <nav class="practice__crumbs" aria-label="Breadcrumb">
+      <a [routerLink]="['/learn']">{{ 'shell.nav.learning' | translate }}</a>
+      <span>›</span>
+      <a [routerLink]="['/learn', lesson.id]">{{ lesson.title }}</a>
+      @if (activeMode) {
+        <span>›</span>
+        <strong>{{
+          'practice.activities.' + activeMode + '.title' | translate
+        }}</strong>
+      }
+    </nav>
+
+    @if (activeMode) {
+      <h1 class="practice__title">
+        <a
+          class="practice__back"
+          [routerLink]="['/practice', lesson.id]"
+          aria-label="Back"
+        >
+          <app-icon name="back" />
+        </a>
+        {{ 'practice.activities.' + activeMode + '.title' | translate }}
+      </h1>
+
+      @if (summary) {
+        <app-practice-results
+          [summary]="summary"
+          (again)="again()"
+          (otherMode)="otherMode()"
+          (retryMistakes)="again(summary.mistakes)"
+        />
+      } @else if (round.length) {
+        @if (activeMode === 'flashcards') {
+          @for (run of [runId]; track run) {
+            <app-flashcards [items]="round" (finished)="onFinished($event)" />
+          }
+        } @else {
+          @for (run of [runId]; track run) {
+            <app-quiz-practice
+              [items]="round"
+              [lessonId]="lesson.id"
+              (finished)="onFinished($event)"
+            />
+          }
+        }
+      } @else {
+        <p class="practice__empty">{{ 'practice.noItems' | translate }}</p>
+      }
+    } @else {
+      <h1 class="practice__title">
+        <span class="practice__hl">{{ 'practice.hubTitle1' | translate }}</span>
+        {{ 'practice.hubTitle2' | translate }}
+      </h1>
+      <p class="practice__lead">
+        {{ 'practice.hubLead' | translate: { lesson: lesson.title } }}
+      </p>
+
+      <div class="practice__grid">
+        @for (activity of activities; track activity.id) {
+          @if (activity.mode && items.length) {
+            <a
+              class="act"
+              [routerLink]="['/practice', lesson.id, activity.mode]"
+            >
+              <app-icon [name]="activity.icon" size="30" />
+              <span>
+                <strong>{{
+                  'practice.activities.' + activity.id + '.title' | translate
+                }}</strong>
+                <small>{{
+                  'practice.activities.' + activity.id + '.sub' | translate
+                }}</small>
+              </span>
+            </a>
+          } @else {
+            <div class="act act--soon" aria-disabled="true">
+              <app-icon [name]="activity.icon" size="30" />
+              <span>
+                <strong>{{
+                  'practice.activities.' + activity.id + '.title' | translate
+                }}</strong>
+                <small>{{
+                  'practice.activities.' + activity.id + '.sub' | translate
+                }}</small>
+              </span>
+              <em class="act__soon">{{ 'practice.soon' | translate }}</em>
+            </div>
+          }
+        }
+      </div>
+
+      <a class="practice__test" [routerLink]="['/learn', lesson.id]">
+        <app-icon name="trophy" />
+        <span>
+          <strong>{{ 'practice.testTitle' | translate }}</strong>
+          <small>{{ 'practice.testSub' | translate }}</small>
+        </span>
+        <app-icon name="chevron" />
+      </a>
+    }
+  }
+</div>

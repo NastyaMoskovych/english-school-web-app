@@ -1,74 +1,63 @@
 .learn {
-  padding: 0 16px 16px;
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 0 16px 32px;
+
+  &__top {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  &__progress {
+    flex: 1 1 280px;
+    max-width: 420px;
+  }
+
+  &__progress-text {
+    color: var(--fu-deep-teal);
+    font-family: var(--fu-font-head);
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+
+  &__bar {
+    background: #dcebe6;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+
+  &__bar-fill {
+    background: var(--fu-turquoise);
+    border-radius: 999px;
+    display: block;
+    height: 100%;
+    transition: width 0.4s ease;
+  }
 
   &__filters {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 16px;
-    justify-content: flex-end;
-    margin-bottom: 24px;
 
-    app-dropdown {
-      max-width: 260px;
+    app-dropdown.w-100 {
+      flex: 0 0 220px;
+      width: 220px !important;
     }
   }
 
   &__lessons {
-    gap: 24px;
-    padding: 0 24px;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 
     &--empty {
-      padding: 0;
-    }
-
-    app-card-menu-item {
-      max-width: 340px;
-
-      &.completed {
-        ::ng-deep {
-          .card-menu-item {
-            &::after {
-              background: rgba(0, 0, 0, 0.5) url('/assets/images/checkmark.svg') no-repeat 50%;
-              border-radius: 50%;
-              box-shadow: var(--tertiary-box-shadow);
-              content: "";
-              height: 48px;
-              opacity: 1;
-              position: absolute;
-              right: 16px;
-              top: 16px;
-              width: 48px;
-            }
-          }
-        }
-      }
-
-      ::ng-deep {
-        .card-menu-item {
-          height: 300px;
-
-          &:hover {
-            box-shadow: var(--tertiary-box-shadow);
-            transform: none;
-          }
-
-          &__title {
-            backdrop-filter: blur(20px);
-            border-radius: 0 0 8px 8px;
-            left: 0;
-            margin: 0;
-            min-height: 80px;
-            padding: 16px;
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-          }
-
-          &__content {
-            border: 0;
-          }
-        }
-      }
+      display: block;
     }
   }
 
@@ -80,12 +69,90 @@
   }
 }
 
-@media screen and (max-width: 768px) {
-  .learn {
-    &__lessons {
-      app-card-menu-item {
-        max-width: 100%;
-      }
-    }
+.lesson-card {
+  background: #fff;
+  border: 1.5px solid #e2eeea;
+  border-radius: var(--fu-radius-card);
+  color: var(--fu-deep-teal);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 200px;
+  padding: 24px;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+
+  &:hover {
+    border-color: var(--fu-turquoise);
+    box-shadow: 0 10px 28px rgba(7, 63, 73, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--fu-turquoise);
+    outline-offset: 2px;
+  }
+
+  &__meta {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__number {
+    align-items: center;
+    background: var(--fu-mint);
+    border-radius: 14px;
+    color: var(--fu-teal-text);
+    display: flex;
+    font-family: var(--fu-font-head);
+    font-size: 18px;
+    font-weight: 800;
+    height: 44px;
+    justify-content: center;
+    width: 44px;
+  }
+
+  &__level {
+    background: var(--fu-deep-teal);
+    border-radius: 999px;
+    color: #fff;
+    font-family: var(--fu-font-head);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+  }
+
+  &__title {
+    flex: 1;
+    font-family: var(--fu-font-head);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  &__foot {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+  }
+
+  &__cta {
+    color: var(--fu-teal-text);
+    font-size: 15px;
+    font-weight: 700;
+    margin-left: auto;
+  }
+
+  &__done {
+    background: var(--fu-success-bg);
+    border-radius: 999px;
+    color: var(--fu-success);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
   }
 }

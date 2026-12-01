@@ -3,6 +3,11 @@ import { adminGuard } from './guards/admin.guard';
 import { authGuard } from './guards/auth.guard';
 import { HomeComponent } from './pages/home/home.component';
 
+const practice = () =>
+  import('./pages/practice/practice.component').then(
+    (c) => c.PracticeComponent,
+  );
+
 export const routes: Routes = [
   {
     path: '',
@@ -27,6 +32,31 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/level-check/level-check.component').then(
         (c) => c.LevelCheckComponent,
+      ),
+  },
+  {
+    path: 'dashboard',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/dashboard/dashboard.component').then(
+        (c) => c.DashboardComponent,
+      ),
+  },
+  {
+    path: 'practice',
+    canActivate: [authGuard],
+    children: [
+      { path: '', pathMatch: 'full', loadComponent: practice },
+      { path: ':lessonId', loadComponent: practice },
+      { path: ':lessonId/:mode', loadComponent: practice },
+    ],
+  },
+  {
+    path: 'progress',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/progress/progress.component').then(
+        (c) => c.ProgressComponent,
       ),
   },
   {

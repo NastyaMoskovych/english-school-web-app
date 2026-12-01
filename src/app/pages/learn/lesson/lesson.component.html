@@ -12,32 +12,43 @@
       </app-tab>
 
       <app-tab [title]="'learn.tabs.quiz' | translate">
-        <app-quiz-journey
-          *ngIf="quiz$ | async as quiz; else loader"
-          (submitEvent)="onQuizSubmit($event)"
-          [quiz]="quiz"
-        />
+        <div class="lesson__practice">
+          <a class="lesson__hub" [routerLink]="['/practice', lessonId]">
+            <app-icon name="target" size="26" />
+            <span>
+              <strong>{{ 'lesson.practiceTitle' | translate }}</strong>
+              <small>{{ 'lesson.practiceSub' | translate }}</small>
+            </span>
+            <app-icon name="chevron" size="20" />
+          </a>
+          <h2 class="lesson__test-title">
+            {{ 'lesson.testTitle' | translate }}
+          </h2>
+          <app-quiz-journey
+            *ngIf="quiz$ | async as quiz; else loader"
+            (submitEvent)="onQuizSubmit($event)"
+            [quiz]="quiz"
+          />
+        </div>
       </app-tab>
     </app-tabs>
   </div>
 </app-page-layout>
 
 <ng-template #contentTmpl let-lesson="lesson">
-  <div
-    class="lesson__content flex-box flex-box-mobile justify-content-center align-items-start"
-  >
-    <quill-view-html
-      *ngIf="lesson.contentHTML as contentHTML"
-      [content]="contentHTML"
-    />
-    <img *ngIf="lesson.imageURL as imageURL" [src]="imageURL" alt="" />
-  </div>
+  <div class="lesson__layout">
+    <div class="lesson__main">
+      <div class="lesson__content">
+        <quill-view-html
+          *ngIf="lesson.contentHTML as contentHTML"
+          [content]="contentHTML"
+        />
+      </div>
 
-  <div class="lesson__content">
-    <app-iframe-video
-      *ngIf="lesson.videoURL as videoURL"
-      [videoURL]="videoURL"
-    />
+      <div class="lesson__content" *ngIf="lesson.videoURL as videoURL">
+        <app-iframe-video [videoURL]="videoURL" />
+      </div>
+    </div>
   </div>
 </ng-template>
 

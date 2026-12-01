@@ -20,7 +20,15 @@ import {
   QuizPayload,
   QuizResult,
 } from '@firebase-api/models';
-import { Observable, catchError, lastValueFrom, take, throwError } from 'rxjs';
+import {
+  Observable,
+  catchError,
+  lastValueFrom,
+  of,
+  take,
+  throwError,
+} from 'rxjs';
+import { PracticeItem } from '@app/shared/models';
 import { environment } from '../../environments/environment';
 import { SnackbarMessages, SnackbarService } from './snackbar.service';
 
@@ -33,6 +41,16 @@ export class QuizService {
     private http: HttpClient,
     private snackbar: SnackbarService,
   ) {}
+
+  /**
+   * Cards for the practice modes (answers included, nothing is graded).
+   * TODO: needs an API endpoint; until then the real backend has none and
+   * the lesson shows only the graded test.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  getPracticeItems(_referenceId: string): Observable<PracticeItem[]> {
+    return of([]);
+  }
 
   async addQuiz(quiz: QuizExtended): Promise<void> {
     const docRef = doc(collection(this.firestore, Collections.QUIZZES));

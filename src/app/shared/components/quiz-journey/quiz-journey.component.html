@@ -1,4 +1,10 @@
 <div class="quiz-journey">
+  <div class="quiz-journey__progress" role="progressbar">
+    <span
+      class="quiz-journey__progress-fill"
+      [style.width.%]="(sliceEnd / quiz.length) * 100"
+    ></span>
+  </div>
   <form [formGroup]="quizForm" (ngSubmit)="onQuizSubmit()">
     <div class="quiz-journey__wrapper inner-page-wrapper">
       @for (

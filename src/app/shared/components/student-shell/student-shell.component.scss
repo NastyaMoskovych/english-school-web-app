@@ -1,0 +1,260 @@
+:host {
+  display: block;
+}
+
+.shell {
+  --side: 248px;
+  background: linear-gradient(180deg, #f4fbf8, #eef8f4);
+  display: flex;
+  min-height: 100vh;
+
+  &--collapsed {
+    --side: 76px;
+
+    .shell__label {
+      display: none;
+    }
+
+    .shell__logo .shell__logo-full {
+      display: none;
+    }
+
+    .shell__logo .shell__logo-mark {
+      display: block;
+    }
+
+    .shell__link,
+    .shell__user {
+      justify-content: center;
+    }
+  }
+
+  &__scrim {
+    display: none;
+  }
+
+  &__side {
+    background: #fff;
+    border-right: 1px solid #e2eeea;
+    display: flex;
+    flex: 0 0 var(--side);
+    flex-direction: column;
+    gap: 8px;
+    height: 100vh;
+    padding: 20px 14px;
+    position: sticky;
+    top: 0;
+    transition: flex-basis 0.2s;
+    width: var(--side);
+    z-index: 20;
+  }
+
+  &__logo {
+    display: block;
+    margin: 0 0 20px 8px;
+
+    img {
+      display: block;
+      height: 44px;
+      width: auto;
+    }
+
+    .shell__logo-mark {
+      display: none;
+      height: auto;
+      margin: 0 auto;
+      width: 44px;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__link {
+    align-items: center;
+    background: none;
+    border: 0;
+    border-radius: 14px;
+    color: var(--fu-deep-teal);
+    cursor: pointer;
+    display: flex;
+    font-family: var(--fu-font-body);
+    font-size: 15px;
+    font-weight: 600;
+    gap: 12px;
+    padding: 12px 14px;
+    text-align: left;
+    text-decoration: none;
+    transition: background 0.15s;
+    width: 100%;
+
+    &:hover {
+      background: #eef8f4;
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--fu-turquoise);
+      outline-offset: 2px;
+    }
+
+    &--active {
+      background: #e6f6c3;
+      font-weight: 800;
+    }
+
+    &--admin {
+      color: var(--fu-text-muted);
+      margin-top: 12px;
+    }
+  }
+
+  &__user {
+    align-items: center;
+    border-top: 1px solid #e2eeea;
+    display: flex;
+    gap: 10px;
+    padding: 14px 8px 6px;
+  }
+
+  &__avatar {
+    align-items: center;
+    background: var(--fu-deep-teal);
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    flex: none;
+    font-family: var(--fu-font-head);
+    font-weight: 800;
+    height: 38px;
+    justify-content: center;
+    width: 38px;
+  }
+
+  &__user-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    strong {
+      color: var(--fu-deep-teal);
+      font-size: 14px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    small {
+      color: var(--fu-text-muted);
+      font-size: 12px;
+    }
+  }
+
+  &__logout {
+    color: var(--fu-text-muted);
+  }
+
+  &__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__top {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    height: 64px;
+    padding: 0 32px;
+  }
+
+  &__burger,
+  &__collapse {
+    background: #fff;
+    border: 1px solid #e2eeea;
+    border-radius: 12px;
+    color: var(--fu-deep-teal);
+    cursor: pointer;
+    height: 40px;
+    width: 40px;
+  }
+
+  &__burger {
+    display: none;
+  }
+
+  &__spacer {
+    flex: 1;
+  }
+
+  &__content {
+    flex: 1;
+    padding: 8px 32px 48px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .shell {
+    &__side {
+      bottom: 0;
+      flex: none;
+      left: 0;
+      position: fixed;
+      top: 0;
+      transform: translateX(-100%);
+      transition: transform 0.2s;
+      width: 260px;
+    }
+
+    &--collapsed {
+      --side: 248px;
+
+      .shell__label {
+        display: inline;
+      }
+
+      .shell__logo .shell__logo-full {
+        display: block;
+      }
+
+      .shell__logo .shell__logo-mark {
+        display: none;
+      }
+    }
+
+    &--open {
+      .shell__side {
+        transform: none;
+      }
+
+      .shell__scrim {
+        background: rgba(7, 63, 73, 0.4);
+        border: 0;
+        display: block;
+        inset: 0;
+        position: fixed;
+        z-index: 15;
+      }
+    }
+
+    &__burger {
+      display: block;
+    }
+
+    &__collapse {
+      display: none;
+    }
+
+    &__top {
+      padding: 0 16px;
+    }
+
+    &__content {
+      padding: 8px 16px 40px;
+    }
+  }
+}

@@ -1,0 +1,177 @@
+<div class="dash">
+  <header class="dash__hello">
+    <h1>
+      {{ 'dashboard.hi' | translate }}
+      {{ (user$ | async)?.displayName ?? '' | firstName }}! 👋
+    </h1>
+    <p>{{ 'dashboard.subtitle' | translate }}</p>
+  </header>
+
+  @if (loading) {
+    <app-loader />
+  } @else if (!level) {
+    <section class="dash__start">
+      <div>
+        <h2>{{ 'dashboard.noLevel.title' | translate }}</h2>
+        <p>{{ 'dashboard.noLevel.text' | translate }}</p>
+        <a class="submit-btn" routerLink="/level-check">{{
+          'dashboard.noLevel.cta' | translate
+        }}</a>
+      </div>
+      <img
+        ngSrc="assets/images/fluentup/girl-thinking.webp"
+        width="240"
+        height="240"
+        alt=""
+      />
+    </section>
+  } @else {
+    <div class="dash__grid">
+      <div class="dash__col">
+        @if (current; as lesson) {
+          <section class="dash__continue">
+            <div class="dash__continue-text">
+              <span class="dash__chip">{{ level }}</span>
+              <h2>{{ lesson.title }}</h2>
+              <p>{{ 'dashboard.continue.text' | translate }}</p>
+              <a class="submit-btn" [routerLink]="['/learn', lesson.id]">
+                <app-icon name="play" size="18" />
+                {{ 'dashboard.continue.cta' | translate }}
+              </a>
+            </div>
+            <img
+              ngSrc="assets/images/fluentup/girl-thinking.webp"
+              width="260"
+              height="260"
+              alt=""
+            />
+          </section>
+        } @else {
+          <section class="dash__continue dash__continue--done">
+            <div class="dash__continue-text">
+              <span class="dash__chip">{{ level }}</span>
+              <h2>{{ 'dashboard.allDone.title' | translate }}</h2>
+              <p>{{ 'dashboard.allDone.text' | translate }}</p>
+              <a class="submit-btn" routerLink="/learn">{{
+                'dashboard.allDone.cta' | translate
+              }}</a>
+            </div>
+            <img
+              ngSrc="assets/images/fluentup/girl-celebrate.webp"
+              width="260"
+              height="260"
+              alt=""
+            />
+          </section>
+        }
+
+        <section>
+          <h2 class="dash__h">
+            <span class="dash__hl">{{
+              'dashboard.practice.title1' | translate
+            }}</span>
+            {{ 'dashboard.practice.title2' | translate }}
+          </h2>
+          <p class="dash__lead">{{ 'dashboard.practice.lead' | translate }}</p>
+          <div class="dash__practice">
+            @for (s of shortcuts; track s.id) {
+              @if (s.live && current) {
+                <a class="tile" [routerLink]="['/practice', current.id, s.id]">
+                  <app-icon [name]="s.icon" size="28" />
+                  <strong>{{
+                    'practice.activities.' + s.id + '.title' | translate
+                  }}</strong>
+                  <small>{{
+                    'practice.activities.' + s.id + '.sub' | translate
+                  }}</small>
+                </a>
+              } @else {
+                <div class="tile tile--soon" aria-disabled="true">
+                  <app-icon [name]="s.icon" size="28" />
+                  <strong>{{
+                    'practice.activities.' + s.id + '.title' | translate
+                  }}</strong>
+                  <small>{{ 'practice.soon' | translate }}</small>
+                </div>
+              }
+            }
+          </div>
+        </section>
+
+        <section class="dash__plan">
+          <h2 class="dash__h">{{ 'dashboard.plan.title' | translate }}</h2>
+          <ol>
+            @for (step of steps; track step.key; let i = $index) {
+              <li [class.done]="step.done" [class.active]="step.active">
+                <span class="dash__dot">
+                  @if (step.done) {
+                    <app-icon name="check" size="16" />
+                  } @else {
+                    {{ i + 1 }}
+                  }
+                </span>
+                {{ 'dashboard.plan.' + step.key | translate }}
+              </li>
+            }
+          </ol>
+        </section>
+      </div>
+
+      <div class="dash__col">
+        <section class="card">
+          <div class="card__head">
+            <h2>{{ 'dashboard.progress.title' | translate }}</h2>
+            <span>{{ level }}</span>
+          </div>
+          <div
+            class="bar"
+            role="progressbar"
+            [attr.aria-valuenow]="percent"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <span class="bar__fill" [style.width.%]="percent"></span>
+          </div>
+          <p class="card__pct">{{ percent }}%</p>
+          <div class="stats">
+            <div class="stat">
+              <app-icon name="bolt" size="26" />
+              <strong>{{ streak }}</strong>
+              <small>{{ 'dashboard.progress.streak' | translate }}</small>
+            </div>
+            <div class="stat">
+              <app-icon name="trophy" size="26" />
+              <strong>{{ done }}/{{ lessons.length }}</strong>
+              <small>{{ 'dashboard.progress.lessons' | translate }}</small>
+            </div>
+            <div class="stat">
+              <app-icon name="target" size="26" />
+              <strong>{{ accuracy === null ? '—' : accuracy + '%' }}</strong>
+              <small>{{ 'dashboard.progress.accuracy' | translate }}</small>
+            </div>
+          </div>
+          <a class="card__link" routerLink="/progress">
+            {{ 'dashboard.progress.more' | translate }}
+            <app-icon name="chevron" size="16" />
+          </a>
+        </section>
+
+        @if (next; as lesson) {
+          <section class="card">
+            <h2 class="card__title">
+              {{ 'dashboard.next.title' | translate }}
+            </h2>
+            <a class="next" [routerLink]="['/learn', lesson.id]">
+              <span class="next__num"><app-icon name="book" size="22" /></span>
+              <span class="next__text">
+                <strong>{{ lesson.title }}</strong>
+                <small>{{ lesson.level }}</small>
+              </span>
+              <app-icon name="chevron" size="20" />
+            </a>
+          </section>
+        }
+      </div>
+    </div>
+  }
+</div>

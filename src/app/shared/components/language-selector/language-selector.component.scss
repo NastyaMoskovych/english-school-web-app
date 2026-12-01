@@ -1,26 +1,39 @@
+/* Segmented control: the active language is filled, the other is a quiet outline */
 .language-selector {
-  align-items: center;
-  background: none;
-  border: none;
-  display: flex;
-  padding: 0;
+  background: var(--palette-primary-color-3);
+  border-radius: 999px;
+  display: inline-flex;
+  padding: 3px;
 
-  &:hover {
-    img {
-      border-color: var(--palette-secondary-color-3);
+  &__option {
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    color: var(--fu-deep-teal);
+    cursor: pointer;
+    font-family: var(--fu-font-head);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    min-height: 30px;
+    min-width: 40px;
+    padding: 0 10px;
+    transition: background-color 0.2s, color 0.2s;
+
+    &:hover:not(&--active) {
+      background: rgba(20, 191, 165, 0.2);
     }
-  }
 
-  img {
-    border-radius: 50%;
-    border: 2px solid transparent;
-    transition: .3s;
-  }
+    &:focus-visible {
+      outline: 3px solid var(--fu-turquoise);
+      outline-offset: 2px;
+    }
 
-  p {
-    color: var(--palette-secondary-color-3);
-    font-weight: 600;
-    font-size: 16px;
-    margin-left: 6px;
+    &--active {
+      background: var(--fu-deep-teal);
+      color: #fff;
+      cursor: default;
+    }
   }
 }

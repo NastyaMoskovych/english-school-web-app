@@ -1,121 +1,222 @@
 <div class="home">
-  <app-page-layout>
-    <div class="home__section home__section--primary flex-box">
-      <div>
-        <h1>{{ 'home.primaryBanner.title' | translate }}</h1>
-        <p>{{ 'home.primaryBanner.subtitle' | translate }}</p>
-        @if (currentUser$ | async) {
-          <button class="submit-btn" routerLink="/my-account">
-            {{ 'home.primaryBanner.button2' | translate }}
-          </button>
-        } @else {
-          <button class="submit-btn" routerLink="/signup">
-            {{ 'home.primaryBanner.button' | translate }}
-          </button>
-        }
+  <!-- 1. Hero -->
+  <app-page-layout backgroundColor="var(--palette-primary-color-3)">
+    <section class="home__hero">
+      <div class="home__hero-text">
+        <h1 class="home__slogan">
+          <span class="home__slogan-lime">{{
+            'home.hero.sloganLime' | translate
+          }}</span>
+          <span class="home__slogan-white">{{
+            'home.hero.sloganWhite' | translate
+          }}</span>
+        </h1>
+        <p class="home__lead">{{ 'home.hero.subtitle' | translate }}</p>
+        <div class="home__actions">
+          @if (currentUser$ | async) {
+            <button class="submit-btn" routerLink="/my-account">
+              {{ 'home.hero.account' | translate }}
+            </button>
+          } @else {
+            <button class="submit-btn" routerLink="/signup">
+              {{ 'home.hero.start' | translate }}
+            </button>
+          }
+        </div>
       </div>
-      <div>
+      <div class="home__hero-visual">
         <img
-          ngSrc="assets/images/home-banner.png"
-          width="420"
-          height="420"
+          ngSrc="assets/images/fluentup/hero-boy.webp"
+          width="1000"
+          height="808"
           priority
           alt=""
         />
+        <div class="home__float home__float--free" aria-hidden="true">
+          <strong>{{ 'home.hero.freeTitle' | translate }}</strong>
+          <span class="home__float-label">{{
+            'home.hero.freeSub' | translate
+          }}</span>
+        </div>
+        <div class="home__float home__float--streak" aria-hidden="true">
+          <div class="home__float-row">
+            <svg viewBox="0 0 24 24" width="28" height="28">
+              <path
+                d="M12 2c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.2 2-4 0 2 1 2.5 1.5 2.5C10 8 11 5 12 2z"
+                fill="#B7E943"
+                stroke="#073F49"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div>
+              <strong>{{ 'home.hero.floatStreak' | translate }}</strong>
+              <span class="home__week">
+                @for (on of weekDays; track $index) {
+                  <i [class.home__week-on]="on"></i>
+                }
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   </app-page-layout>
 
+  <!-- 2. Level check (only until the user has a level) -->
   <ng-container *ngIf="{ user: currentUser$ | async } as obs">
     @if (!obs.user || !obs.user.level) {
-      <app-page-layout backgroundColor="var(--palette-primary-color-4)">
-        <div class="home__section home__section--primary flex-box">
-          <div>
+      <app-page-layout backgroundColor="var(--palette-primary-color-2)">
+        <section class="home__split">
+          <div class="home__split-img">
             <img
-              ngSrc="assets/images/exam.png"
-              width="360"
-              height="360"
-              priority
+              src="assets/images/fluentup/girl-thinking.webp"
+              width="900"
+              height="754"
+              loading="lazy"
               alt=""
             />
           </div>
-          <div class="text-right">
-            <h2>{{ 'home.secondaryBanner.title' | translate }}</h2>
-            <p>{{ 'home.secondaryBanner.subtitle' | translate }}</p>
+          <div class="home__split-text">
+            <span class="tag-lime">A1 – C2</span>
+            <h2>{{ 'home.level.title' | translate }}</h2>
+            <p>{{ 'home.level.subtitle' | translate }}</p>
             <button class="submit-btn" routerLink="/level-check">
-              {{ 'home.secondaryBanner.button' | translate }}
+              {{ 'home.level.button' | translate }}
             </button>
           </div>
-        </div>
+        </section>
       </app-page-layout>
     }
   </ng-container>
 
+  <!-- 3. Small steps, big progress: steps path + gamification -->
+  <app-page-layout backgroundColor="var(--palette-primary-color-4)">
+    <section class="home__split home__split--reverse">
+      <div class="home__split-img home__journey-visual">
+        <img
+          src="assets/images/fluentup/girl-celebrate.webp"
+          width="900"
+          height="687"
+          loading="lazy"
+          alt=""
+        />
+      </div>
+      <div class="home__split-text">
+        <h2>
+          {{ 'home.how.titleStart' | translate }}
+          <span class="hl-lime">{{
+            'home.how.titleHighlight' | translate
+          }}</span>
+        </h2>
+        <p>{{ 'home.how.intro' | translate }}</p>
+        <ol class="home__path">
+          @for (step of steps; track step) {
+            <li class="home__path-step">
+              <span class="home__path-node">{{ $index + 1 }}</span>
+              <div>
+                <h3>{{ 'home.how.' + step + '.title' | translate }}</h3>
+                <p>{{ 'home.how.' + step + '.text' | translate }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+    </section>
+  </app-page-layout>
+
+  <!-- 4. AI assistant -->
   <app-page-layout backgroundColor="var(--palette-primary-color-3)">
-    <div class="home__section">
-      <div class="home__stats text-center">
-        <h2>{{ 'home.mainBlock.mainInformation.title' | translate }}</h2>
-        <p>
-          {{ 'home.mainBlock.mainInformation.subtitle' | translate }}
-          <br />
-          {{ 'home.mainBlock.mainInformation.text' | translate }}
-        </p>
-        <div class="flex-box flex-box-mobile justify-content-center">
-          <div class="home__stats-info">
-            <p>50.000+</p>
-            <p>{{ 'home.mainBlock.statistics.tasks' | translate }}</p>
+    <section class="home__split">
+      <div class="home__split-img">
+        <img
+          src="assets/images/fluentup/girl-laptop.webp"
+          width="1000"
+          height="667"
+          loading="lazy"
+          alt=""
+        />
+      </div>
+      <div class="home__split-text">
+        <h2>
+          {{ 'home.ai.titleStart' | translate }}
+          <span class="hl-lime">{{
+            'home.ai.titleHighlight' | translate
+          }}</span>
+        </h2>
+        <p>{{ 'home.ai.text' | translate }}</p>
+        <div class="home__chat" aria-hidden="true">
+          <div class="home__bubble home__bubble--user">
+            {{ 'home.ai.question' | translate }}
           </div>
-          <div class="home__stats-info">
-            <p>10.000+</p>
-            <p>{{ 'home.mainBlock.statistics.students' | translate }}</p>
-          </div>
-          <div class="home__stats-info">
-            <p>100%</p>
-            <p>{{ 'home.mainBlock.statistics.feedbacks' | translate }}</p>
+          <div class="home__bubble home__bubble--ai">
+            <span class="home__bubble-label">AI</span>
+            {{ 'home.ai.example' | translate }}
           </div>
         </div>
       </div>
-      <div
-        class="home__banner home__banner--reversed flex-box justify-content-center flex-row-reverse"
-      >
-        <div class="home__banner-text">
-          <p>{{ 'home.mainBlock.bannerInformation.title1' | translate }}</p>
-          <p>
-            {{ 'home.mainBlock.bannerInformation.text1' | translate }}
-          </p>
-        </div>
-        <div class="home__banner-img-wrapper">
-          <img src="assets/images/banner1.png" alt="" />
+    </section>
+  </app-page-layout>
+
+  <!-- 5. Stats -->
+  <app-page-layout backgroundColor="var(--palette-primary-color-2)">
+    <section class="home__section">
+      <h2 class="home__title text-center">
+        {{ 'home.stats.title' | translate }}
+      </h2>
+      <p class="home__intro text-center">
+        {{ 'home.stats.intro' | translate }}
+      </p>
+      <ul class="home__stats">
+        @for (stat of stats; track stat.label) {
+          <li class="home__stat">
+            <span class="home__stat-value hl-lime"
+              >{{ stat.value }}{{ stat.label === 'levels' ? '' : '+' }}</span
+            >
+            <span class="home__stat-label">{{
+              'home.stats.' + stat.label | translate
+            }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  </app-page-layout>
+
+  <!-- 6. Quote -->
+  <app-page-layout backgroundColor="var(--fu-deep-teal)">
+    <section class="home__quote text-center">
+      <q>{{ 'home.quote.text' | translate }}</q>
+      <p>{{ 'home.quote.author' | translate }}</p>
+    </section>
+  </app-page-layout>
+
+  <!-- 7. Final call to action -->
+  <app-page-layout backgroundColor="var(--palette-primary-color-3)">
+    <section class="home__split home__split--reverse">
+      <div class="home__split-img">
+        <img
+          src="assets/images/fluentup/students-group.webp"
+          width="1400"
+          height="933"
+          loading="lazy"
+          alt=""
+        />
+      </div>
+      <div class="home__split-text">
+        <h2>{{ 'home.cta.title' | translate }}</h2>
+        <p>{{ 'home.cta.subtitle' | translate }}</p>
+        <div class="home__actions">
+          <button
+            class="submit-btn"
+            [routerLink]="(currentUser$ | async) ? '/learn' : '/signup'"
+          >
+            {{
+              ((currentUser$ | async) ? 'home.cta.learn' : 'home.hero.start')
+                | translate
+            }}
+          </button>
         </div>
       </div>
-      <div class="home__banner flex-box justify-content-center">
-        <div class="home__banner-text">
-          <p>{{ 'home.mainBlock.bannerInformation.title2' | translate }}</p>
-          <p>
-            {{ 'home.mainBlock.bannerInformation.text2' | translate }}
-          </p>
-        </div>
-        <div class="home__banner-img-wrapper">
-          <img src="assets/images/banner2.png" alt="" />
-        </div>
-      </div>
-      <div
-        class="home__banner home__banner--reversed flex-box justify-content-center flex-row-reverse"
-      >
-        <div class="home__banner-text">
-          <p>{{ 'home.mainBlock.bannerInformation.title3' | translate }}</p>
-          <p>
-            {{ 'home.mainBlock.bannerInformation.text3' | translate }}
-          </p>
-        </div>
-        <div class="home__banner-img-wrapper">
-          <img src="assets/images/banner3.jpg" alt="" />
-        </div>
-      </div>
-      <div class="home__quote text-center">
-        <q>{{ 'home.mainBlock.quote' | translate }}</q>
-        <p>{{ 'home.mainBlock.author' | translate }}</p>
-      </div>
-    </div>
+    </section>
   </app-page-layout>
 </div>

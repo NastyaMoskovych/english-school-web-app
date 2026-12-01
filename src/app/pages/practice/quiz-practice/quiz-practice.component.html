@@ -1,0 +1,120 @@
+<div class="qp">
+  <div
+    class="qp__bar"
+    role="progressbar"
+    [attr.aria-valuenow]="index + 1"
+    [attr.aria-valuemax]="items.length"
+  >
+    <span class="qp__bar-fill" [style.width.%]="progress"></span>
+  </div>
+  <p class="qp__count">{{ index + 1 }} / {{ items.length }}</p>
+
+  @if (item; as q) {
+    <div class="qp__layout">
+      <section class="qp__card">
+        <h2 class="qp__question">{{ index + 1 }}. {{ q.question }}</h2>
+
+        <div class="qp__options" role="radiogroup">
+          @for (option of q.answers; track option; let i = $index) {
+            <button
+              type="button"
+              role="radio"
+              class="qp__option"
+              [class.qp__option--right]="state(option) === 'right'"
+              [class.qp__option--wrong]="state(option) === 'wrong'"
+              [attr.aria-checked]="selected === option"
+              [disabled]="answered"
+              (click)="choose(option)"
+            >
+              <span class="qp__letter">{{ letters[i] }}</span>
+              <span class="qp__text">{{ option }}</span>
+              @if (state(option) === 'right') {
+                <span class="qp__tag"
+                  >✓ {{ 'practice.quiz.correct' | translate }}</span
+                >
+              } @else if (state(option) === 'wrong') {
+                <span class="qp__tag"
+                  >✕ {{ 'practice.quiz.incorrect' | translate }}</span
+                >
+              }
+            </button>
+          }
+        </div>
+
+        @if (answered) {
+          <div class="qp__feedback" [class.qp__feedback--wrong]="!isRight">
+            @if (isRight) {
+              <strong>{{ 'practice.quiz.right' | translate }}</strong>
+            } @else {
+              <strong>{{
+                'practice.quiz.wrong' | translate: { answer: q.correctAnswer }
+              }}</strong>
+              <a [routerLink]="['/learn', lessonId]">{{
+                'practice.quiz.reread' | translate
+              }}</a>
+            }
+          </div>
+        }
+      </section>
+
+      <aside class="qp__help" aria-live="polite">
+        <p class="qp__help-title">
+          <app-icon name="bulb" size="20" />
+          {{ 'practice.quiz.needHint' | translate }}
+        </p>
+
+        @if (hintLevel) {
+          <p class="qp__hint">{{ hintText }}</p>
+        }
+        @if (explainOpen) {
+          <p class="qp__hint">
+            {{
+              'practice.quiz.explain' | translate: { answer: q.correctAnswer }
+            }}
+          </p>
+        }
+
+        <div class="qp__help-actions">
+          <button
+            type="button"
+            class="qp__help-btn"
+            [disabled]="hintLevel >= 2 || answered"
+            (click)="showHint()"
+          >
+            {{ 'practice.quiz.hint' | translate }}
+          </button>
+          <button
+            type="button"
+            class="qp__help-btn"
+            [disabled]="!answered || isRight"
+            (click)="explainOpen = true"
+          >
+            {{ 'practice.quiz.explainBtn' | translate }}
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="qp__footer">
+      @if (answered && !isRight) {
+        <button type="button" class="ghost-btn" (click)="retry()">
+          {{ 'practice.quiz.retry' | translate }}
+        </button>
+      }
+      <button
+        type="button"
+        class="submit-btn"
+        [disabled]="!answered"
+        (click)="next()"
+      >
+        {{
+          (index + 1 >= items.length
+            ? 'practice.quiz.finish'
+            : 'practice.quiz.next'
+          ) | translate
+        }}
+        <app-icon name="chevron" size="18" />
+      </button>
+    </div>
+  }
+</div>

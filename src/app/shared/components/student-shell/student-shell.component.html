@@ -1,0 +1,112 @@
+<div
+  class="shell"
+  [class.shell--collapsed]="collapsed()"
+  [class.shell--open]="drawerOpen()"
+>
+  <button
+    type="button"
+    class="shell__scrim"
+    aria-label="Close menu"
+    (click)="closeDrawer()"
+  ></button>
+
+  <aside class="shell__side" aria-label="Main">
+    <a routerLink="/dashboard" class="shell__logo" (click)="closeDrawer()">
+      <img
+        class="shell__logo-full"
+        src="assets/images/fluentup/fluentup-logo.png"
+        width="141"
+        height="52"
+        alt="FluentUp: English online"
+      />
+      <img
+        class="shell__logo-mark"
+        src="assets/images/fluentup/fluentup-mark.png"
+        width="44"
+        height="31"
+        alt=""
+      />
+    </a>
+
+    <nav class="shell__nav">
+      @for (item of nav; track item.path) {
+        <a
+          class="shell__link"
+          routerLinkActive="shell__link--active"
+          [routerLink]="item.path"
+          [title]="item.label | translate"
+          (click)="closeDrawer()"
+        >
+          <app-icon [name]="item.icon" />
+          <span class="shell__label">{{ item.label | translate }}</span>
+        </a>
+      }
+      @if (user?.isAdmin) {
+        <a
+          class="shell__link shell__link--admin"
+          routerLink="/admin-panel"
+          [title]="'header.menu.adminPanel' | translate"
+        >
+          <app-icon name="admin" />
+          <span class="shell__label">{{
+            'header.menu.adminPanel' | translate
+          }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="shell__user">
+      <span class="shell__avatar" aria-hidden="true">{{ initial }}</span>
+      <span class="shell__label shell__user-text">
+        <strong>{{ user?.displayName }}</strong>
+        @if (user?.level) {
+          <small>{{ user?.level }}</small>
+        }
+      </span>
+    </div>
+    <a
+      routerLink="/"
+      class="shell__link"
+      [title]="'shell.nav.about' | translate"
+      (click)="closeDrawer()"
+    >
+      <app-icon name="link" />
+      <span class="shell__label">{{ 'shell.nav.about' | translate }}</span>
+    </a>
+    <button
+      type="button"
+      class="shell__link shell__logout"
+      [title]="'header.menu.logout' | translate"
+      (click)="signOut.emit()"
+    >
+      <app-icon name="logout" />
+      <span class="shell__label">{{ 'header.menu.logout' | translate }}</span>
+    </button>
+  </aside>
+
+  <div class="shell__main">
+    <header class="shell__top">
+      <button
+        type="button"
+        class="shell__burger"
+        aria-label="Menu"
+        (click)="toggleDrawer()"
+      >
+        <app-icon name="menu" />
+      </button>
+      <button
+        type="button"
+        class="shell__collapse"
+        aria-label="Collapse menu"
+        (click)="toggleCollapsed()"
+      >
+        <app-icon name="menu" />
+      </button>
+      <span class="shell__spacer"></span>
+      <app-language-selector />
+    </header>
+    <main class="shell__content">
+      <ng-content></ng-content>
+    </main>
+  </div>
+</div>

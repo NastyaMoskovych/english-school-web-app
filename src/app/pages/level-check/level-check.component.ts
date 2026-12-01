@@ -88,7 +88,7 @@ export class LevelCheckComponent implements OnInit {
 
   private getConfirmRedirectUrl(user: IUser | null): string {
     if (user?.uid) {
-      return '/my-account';
+      return '/dashboard';
     }
 
     return '/signup';
@@ -96,7 +96,7 @@ export class LevelCheckComponent implements OnInit {
 
   private getCancelRedirectUrl(user: IUser | null): string {
     if (user?.uid) {
-      return '/my-account';
+      return '/dashboard';
     }
 
     return '/';

@@ -1,0 +1,174 @@
+.prog {
+  margin: 0 auto;
+  max-width: 1100px;
+
+  h1 {
+    color: var(--fu-deep-teal);
+    font-family: var(--fu-font-head);
+    font-size: 34px;
+    font-weight: 800;
+    margin: 0 0 20px;
+  }
+
+  &__stats {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    margin-bottom: 24px;
+  }
+
+  &__cols {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 24px;
+  }
+
+  &__empty {
+    color: var(--fu-text-muted);
+    margin: 8px 0;
+  }
+
+  &__hint {
+    background: #eef9d6;
+    border-radius: 12px;
+    color: var(--fu-deep-teal);
+    font-weight: 600;
+    margin: 16px 0 0;
+    padding: 10px 14px;
+  }
+}
+
+.box,
+.panel {
+  background: #fff;
+  border: 1.5px solid #d5e6e2;
+  border-radius: var(--fu-radius-card);
+  color: var(--fu-deep-teal);
+  padding: 22px;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  strong {
+    font-family: var(--fu-font-head);
+    font-size: 30px;
+  }
+
+  small {
+    color: var(--fu-text-muted);
+  }
+}
+
+.panel h2 {
+  font-family: var(--fu-font-head);
+  font-size: 20px;
+  margin: 0 0 14px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    align-items: center;
+    border-top: 1px solid #e2eeea;
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+
+    &:first-child {
+      border-top: 0;
+    }
+  }
+
+  a {
+    color: var(--fu-deep-teal);
+    flex: 1;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  em {
+    color: var(--fu-text-muted);
+    font-size: 13px;
+    font-style: normal;
+  }
+
+  &__bar {
+    a {
+      flex: 0 0 38%;
+    }
+
+    .bar {
+      flex: 1;
+    }
+  }
+
+  &__hist {
+    span {
+      flex: 1;
+      font-weight: 600;
+    }
+
+    small {
+      color: var(--fu-text-muted);
+    }
+  }
+}
+
+.mark {
+  align-items: center;
+  border: 2px solid #c8dad5;
+  border-radius: 50%;
+  display: flex;
+  flex: none;
+  height: 22px;
+  justify-content: center;
+  width: 22px;
+
+  &--done {
+    background: var(--fu-success);
+    border-color: var(--fu-success);
+    color: #fff;
+  }
+}
+
+.bar {
+  background: #dcebe6;
+  border-radius: 999px;
+  height: 10px;
+  margin: 6px 0;
+  overflow: hidden;
+
+  span {
+    background: var(--fu-lime);
+    border-radius: 999px;
+    display: block;
+    height: 100%;
+  }
+
+  &--low span {
+    background: var(--fu-try-again);
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .prog {
+    &__stats {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    &__cols {
+      grid-template-columns: 1fr;
+    }
+  }
+}

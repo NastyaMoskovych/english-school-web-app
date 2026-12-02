@@ -10,8 +10,11 @@ export class MockLessonContentService {
 
   getContentByLessonId(lessonId: string): Observable<LessonContent> {
     return of(
-      this.store.content.find((c) => c.lessonId === lessonId) ??
-        ({ lessonId, contentHTML: '', videoURL: '' } as LessonContent),
+      (this.store.content.find((c) => c.lessonId === lessonId) ?? {
+        lessonId,
+        contentHTML: '',
+        videoURL: '',
+      }) as LessonContent,
     );
   }
 

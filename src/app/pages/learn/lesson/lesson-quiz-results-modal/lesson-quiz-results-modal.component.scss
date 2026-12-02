@@ -14,3 +14,48 @@
     }
   }
 }
+
+.ai-summary {
+  background: #f7f4fd;
+  border-radius: 16px;
+  margin-top: 20px;
+  padding: 16px 18px;
+  text-align: left;
+
+  &__title {
+    align-items: center;
+    color: var(--fu-ai);
+    display: flex;
+    font-size: 15px;
+    gap: 6px;
+    margin: 0 0 8px;
+  }
+
+  &__headline {
+    color: var(--fu-deep-teal);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  ul {
+    color: var(--fu-deep-teal);
+    display: grid;
+    gap: 6px;
+    list-style: disc;
+    margin: 0;
+    padding-left: 20px;
+  }
+}
+
+.ai-thinking {
+  animation: ai-pulse 1.2s ease-in-out infinite;
+  color: var(--fu-ai);
+  font-weight: 700;
+  margin: 0;
+}
+
+@keyframes ai-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}

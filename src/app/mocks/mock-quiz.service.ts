@@ -13,7 +13,7 @@ import {
   checkLessonQuiz,
 } from '../../../@firebase-api/src/quiz/utils/quiz.utils';
 import { EXAM_REFERENCE_ID } from '@firebase-api/models';
-import { PracticeItem } from '@app/shared/models';
+import { PracticeItem, QuizMistakesExtra } from '@app/shared/models';
 import { AuthService } from '../services/auth.service';
 import { MockAuthService } from './mock-auth.service';
 import { MockStore } from './mock-store.service';
@@ -122,7 +122,17 @@ export class MockQuizService {
     const quizzes = this.store.quizzes.filter(
       (q) => q.referenceId === lessonId,
     );
-    const result = checkLessonQuiz(quizzes, payload.answers);
+    const result: QuizResult & QuizMistakesExtra = checkLessonQuiz(
+      quizzes,
+      payload.answers,
+    );
+    result.mistakes = quizzes
+      .map((q) => ({
+        question: q.question,
+        yourAnswer: payload.answers.find((a) => a.id === q.id)?.answer ?? '',
+        correctAnswer: q.correctAnswer,
+      }))
+      .filter((m) => m.yourAnswer !== m.correctAnswer);
     const uid = payload.uid || this.auth.currentUserUID;
 
     this.store.setProgress(uid, lessonId, result.status);

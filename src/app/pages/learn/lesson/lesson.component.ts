@@ -4,8 +4,8 @@ import {
   Component,
   Input,
   OnInit,
-  ViewChild,
   inject,
+  signal,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {
@@ -15,14 +15,18 @@ import {
   PageLayoutComponent,
   QuizJourneyComponent,
   SubmitAnswersEvent,
-  TabComponent,
-  TabsComponent,
 } from '@app/shared/components';
-import { LessonExtended, Quiz, QuizResult } from '@firebase-api/models';
+import { Quiz, QuizResult } from '@firebase-api/models';
+import { AiHelpMode, LessonView } from '@shared/models';
 import { TranslateModule } from '@ngx-translate/core';
 import { QuillViewHTMLComponent } from 'ngx-quill';
 import { BehaviorSubject, Observable, finalize, tap } from 'rxjs';
-import { AuthService, LessonsService, QuizService } from '../../../services';
+import {
+  AiTutorService,
+  AuthService,
+  LessonsService,
+  QuizService,
+} from '../../../services';
 import {
   CloseEvent,
   LessonQuizResultsModalComponent,
@@ -38,8 +42,6 @@ import {
     LoaderComponent,
     IframeVideoComponent,
     QuillViewHTMLComponent,
-    TabComponent,
-    TabsComponent,
     QuizJourneyComponent,
     RouterLink,
     IconComponent,
@@ -51,23 +53,43 @@ import {
 })
 export class LessonComponent implements OnInit {
   @Input() lessonId: string;
-  @ViewChild(PageLayoutComponent) pageLayout: PageLayoutComponent;
 
+  private aiTutor = inject(AiTutorService);
   private authService = inject(AuthService);
   private lessonsService = inject(LessonsService);
   private quizService = inject(QuizService);
   private router = inject(Router);
 
-  lesson$: Observable<LessonExtended>;
+  readonly tabs = ['lesson', 'practice'] as const;
+  readonly tab = signal<(typeof this.tabs)[number]>('lesson');
+
+  readonly aiModes: AiHelpMode[] = ['simpler', 'ukrainian', 'example'];
+  readonly aiMode = signal<AiHelpMode | null>(null);
+  readonly aiLoading = signal(false);
+  readonly aiLines = signal<string[]>([]);
+
+  takeaways: string[] = [];
+  lesson$: Observable<LessonView>;
   quiz$: Observable<Quiz[]>;
   quizResult$ = new BehaviorSubject<QuizResult | null>(null);
 
   ngOnInit(): void {
     this.lesson$ = this.lessonsService
       .getLessonExtended(this.lessonId)
-      .pipe(tap(({ title }) => this.pageLayout.setTitle(title)));
+      .pipe(tap((lesson) => (this.takeaways = lesson.takeaways ?? [])));
 
     this.getQuizForLesson();
+  }
+
+  askAi(lesson: LessonView, mode: AiHelpMode): void {
+    this.aiMode.set(mode);
+    this.aiLoading.set(true);
+    this.aiLines.set([]);
+
+    this.aiTutor
+      .explain(lesson.title, mode)
+      .pipe(finalize(() => this.aiLoading.set(false)))
+      .subscribe((lines) => this.aiLines.set(lines));
   }
 
   onQuizSubmit({ answers, doneCb }: SubmitAnswersEvent) {

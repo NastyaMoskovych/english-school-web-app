@@ -2,10 +2,10 @@ import { Injectable } from '@angular/core';
 import {
   EnglishLevel,
   Lesson,
-  LessonContent,
   QuizExtended,
   QuizStatuses,
 } from '@firebase-api/models';
+import { LessonContentView } from '@shared/models';
 import { seedLessonContent, seedLessons, seedQuizzes } from './mock-data';
 
 const PROGRESS_KEY = 'fluentup-mock-progress';
@@ -35,7 +35,7 @@ const write = (key: string, value: unknown): void => {
 @Injectable({ providedIn: 'root' })
 export class MockStore {
   lessons: Lesson[] = seedLessons();
-  content: LessonContent[] = seedLessonContent();
+  content: LessonContentView[] = seedLessonContent();
   quizzes: QuizExtended[] = seedQuizzes();
 
   private progress: Record<string, QuizStatuses> = read(PROGRESS_KEY, {});

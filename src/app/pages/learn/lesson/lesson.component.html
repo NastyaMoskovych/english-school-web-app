@@ -1,56 +1,154 @@
-<app-page-layout
-  backgroundColor="var(--palette-primary-color-3)"
-  [breadcrumbs]="true"
->
+<app-page-layout backgroundColor="transparent">
   <div class="lesson">
-    <app-tabs *ngIf="lesson$ | async as lesson; else loader">
-      <app-tab [title]="'learn.tabs.content' | translate" [active]="true">
-        <ng-container
-          [ngTemplateOutlet]="contentTmpl"
-          [ngTemplateOutletContext]="{ lesson: lesson }"
-        ></ng-container>
-      </app-tab>
+    @if (lesson$ | async; as lesson) {
+      <header class="lesson__head">
+        <nav class="lesson__crumbs" aria-label="Breadcrumb">
+          <a routerLink="/learn">{{ 'shell.nav.learning' | translate }}</a>
+          <app-icon name="chevron" size="14" />
+          <span>{{ lesson.level }}</span>
+        </nav>
+        <h1 class="lesson__title">
+          <span>{{ lesson.title }}</span>
+        </h1>
+        @if (lesson.summary) {
+          <p class="lesson__summary">{{ lesson.summary }}</p>
+        }
 
-      <app-tab [title]="'learn.tabs.quiz' | translate">
-        <div class="lesson__practice">
-          <a class="lesson__hub" [routerLink]="['/practice', lessonId]">
-            <app-icon name="target" size="26" />
-            <span>
-              <strong>{{ 'lesson.practiceTitle' | translate }}</strong>
-              <small>{{ 'lesson.practiceSub' | translate }}</small>
-            </span>
-            <app-icon name="chevron" size="20" />
-          </a>
-          <h2 class="lesson__test-title">
-            {{ 'lesson.testTitle' | translate }}
-          </h2>
-          <app-quiz-journey
-            *ngIf="quiz$ | async as quiz; else loader"
-            (submitEvent)="onQuizSubmit($event)"
-            [quiz]="quiz"
-          />
+        <div class="lesson__tabs" role="tablist">
+          @for (item of tabs; track item) {
+            <button
+              type="button"
+              role="tab"
+              class="lesson__tab"
+              [class.lesson__tab--active]="tab() === item"
+              [attr.aria-selected]="tab() === item"
+              (click)="tab.set(item)"
+            >
+              {{ 'lesson.tabs.' + item | translate }}
+            </button>
+          }
         </div>
-      </app-tab>
-    </app-tabs>
+      </header>
+
+      @switch (tab()) {
+        @case ('lesson') {
+          @if (lesson.videoURL || lesson.takeaways?.length) {
+            <div
+              class="lesson__grid"
+              [class.lesson__grid--single]="
+                !lesson.videoURL || !lesson.takeaways?.length
+              "
+            >
+              @if (lesson.videoURL) {
+                <div class="lesson__video">
+                  <app-iframe-video [videoURL]="lesson.videoURL" />
+                </div>
+              }
+              @if (lesson.takeaways?.length) {
+                <aside class="lesson__takeaway">
+                  <h2>
+                    <app-icon name="bulb" size="24" />
+                    {{ 'lesson.takeaway' | translate }}
+                  </h2>
+                  <ul>
+                    @for (point of lesson.takeaways; track point) {
+                      <li>{{ point }}</li>
+                    }
+                  </ul>
+
+                  <div class="lesson__ai">
+                    <p class="lesson__ai-label">
+                      <app-icon name="sparkle" size="16" />
+                      {{ 'ai.label' | translate }}
+                    </p>
+                    <div class="lesson__ai-chips">
+                      @for (mode of aiModes; track mode) {
+                        <button
+                          type="button"
+                          class="lesson__chip"
+                          [class.lesson__chip--active]="aiMode() === mode"
+                          (click)="askAi(lesson, mode)"
+                        >
+                          {{ 'ai.modes.' + mode | translate }}
+                        </button>
+                      }
+                      <button
+                        type="button"
+                        class="lesson__chip"
+                        (click)="tab.set('practice')"
+                      >
+                        {{ 'ai.modes.quiz' | translate }}
+                      </button>
+                    </div>
+                    @if (aiMode()) {
+                      <div class="lesson__ai-answer" aria-live="polite">
+                        @if (aiLoading()) {
+                          <p class="ai-thinking">
+                            {{ 'ai.thinking' | translate }}
+                          </p>
+                        } @else {
+                          <ul>
+                            @for (line of aiLines(); track line) {
+                              <li>{{ line }}</li>
+                            }
+                          </ul>
+                        }
+                      </div>
+                    }
+                  </div>
+                </aside>
+              }
+            </div>
+          }
+          <div
+            class="lesson__body"
+            [class.lesson__body--single]="!lesson.imageURL"
+          >
+            <div class="lesson__content">
+              @if (lesson.contentHTML) {
+                <quill-view-html [content]="lesson.contentHTML" />
+              }
+            </div>
+            @if (lesson.imageURL) {
+              <aside class="lesson__infographic">
+                <a
+                  [href]="lesson.imageURL"
+                  target="_blank"
+                  rel="noopener"
+                  [title]="'lesson.openImage' | translate"
+                >
+                  <img [src]="lesson.imageURL" [alt]="lesson.title" />
+                </a>
+              </aside>
+            }
+          </div>
+        }
+        @case ('practice') {
+          <div class="lesson__practice">
+            <a class="lesson__hub" [routerLink]="['/practice', lessonId]">
+              <app-icon name="target" size="26" />
+              <span>
+                <strong>{{ 'lesson.practiceTitle' | translate }}</strong>
+                <small>{{ 'lesson.practiceSub' | translate }}</small>
+              </span>
+              <app-icon name="chevron" size="20" />
+            </a>
+            <h2 class="lesson__test-title">
+              {{ 'lesson.testTitle' | translate }}
+            </h2>
+            <app-quiz-journey
+              *ngIf="quiz$ | async as quiz; else loader"
+              (submitEvent)="onQuizSubmit($event)"
+              [quiz]="quiz"
+            />
+          </div>
+        }
+      }
+    } @else {
+      <app-loader />
+    }
   </div>
 </app-page-layout>
-
-<ng-template #contentTmpl let-lesson="lesson">
-  <div class="lesson__layout">
-    <div class="lesson__main">
-      <div class="lesson__content">
-        <quill-view-html
-          *ngIf="lesson.contentHTML as contentHTML"
-          [content]="contentHTML"
-        />
-      </div>
-
-      <div class="lesson__content" *ngIf="lesson.videoURL as videoURL">
-        <app-iframe-video [videoURL]="videoURL" />
-      </div>
-    </div>
-  </div>
-</ng-template>
 
 <ng-template #loader>
   <app-loader></app-loader>
@@ -60,4 +158,5 @@
   *ngIf="quizResult$ | async as quizResult"
   (closeEvent)="onModalClose($event)"
   [quizResult]="quizResult"
+  [takeaways]="takeaways"
 />

@@ -39,10 +39,32 @@
                 {{ 'dashboard.continue.cta' | translate }}
               </a>
             </div>
+            @if (lesson.imageURL) {
+              <img class="dash__cover" [src]="lesson.imageURL" alt="" />
+            } @else {
+              <img
+                ngSrc="assets/images/fluentup/girl-thinking.webp"
+                width="260"
+                height="260"
+                alt=""
+              />
+            }
+          </section>
+        } @else if (!lessons.length) {
+          <section class="dash__continue dash__continue--done">
+            <div class="dash__continue-text">
+              <span class="dash__chip">{{ level }}</span>
+              <h2>{{ 'dashboard.noLessons.title' | translate }}</h2>
+              <p>{{ 'dashboard.noLessons.text' | translate }}</p>
+              <a class="submit-btn" routerLink="/learn">{{
+                'dashboard.noLessons.cta' | translate
+              }}</a>
+            </div>
             <img
-              ngSrc="assets/images/fluentup/girl-thinking.webp"
-              width="260"
-              height="260"
+              class="dash__soon"
+              src="assets/images/fluentup/coming-soon.svg"
+              width="300"
+              height="244"
               alt=""
             />
           </section>

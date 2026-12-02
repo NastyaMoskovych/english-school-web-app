@@ -90,6 +90,8 @@ export class MockLessonsService {
       ...lesson,
       contentHTML: content?.contentHTML ?? '',
       videoURL: content?.videoURL ?? '',
+      summary: content?.summary,
+      takeaways: content?.takeaways,
       lessonId,
     }).pipe(
       delay(250),

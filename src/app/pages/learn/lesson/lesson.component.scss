@@ -1,24 +1,215 @@
 .lesson {
-  padding-bottom: 24px;
+  margin: 0 auto;
+  max-width: 1120px;
+  padding: 8px 0 32px;
 
-  &__layout {
-    align-items: start;
-    display: grid;
-    gap: 24px;
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: 24px;
+  &__head {
+    margin-bottom: 24px;
   }
 
-  &__main {
+  &__crumbs {
+    align-items: center;
+    color: var(--fu-text-muted);
     display: flex;
-    flex-direction: column;
+    font-size: 14px;
+    font-weight: 600;
+    gap: 6px;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--fu-deep-teal);
+      }
+    }
+
+    span {
+      color: var(--fu-deep-teal);
+    }
+  }
+
+  &__title {
+    font-family: var(--fu-font-head);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 18px 0 12px;
+
+    span {
+      background: var(--fu-lime);
+      border-radius: 14px;
+      box-decoration-break: clone;
+      color: var(--fu-deep-teal);
+      padding: 2px 18px;
+      -webkit-box-decoration-break: clone;
+    }
+  }
+
+  &__summary {
+    color: var(--fu-deep-teal);
+    font-size: 18px;
+    margin: 0 0 20px;
+    max-width: 560px;
+  }
+
+  &__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  &__tab {
+    background: #fff;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgb(7 63 73 / 10%);
+    color: var(--fu-deep-teal);
+    cursor: pointer;
+    font: 700 16px var(--fu-font-body);
+    padding: 12px 28px;
+    transition:
+      background 0.15s,
+      color 0.15s;
+
+    &:hover {
+      background: var(--fu-mint);
+    }
+
+    &--active,
+    &--active:hover {
+      background: var(--fu-deep-teal);
+      color: #fff;
+    }
+  }
+
+  &__grid {
+    align-items: stretch;
+    display: grid;
     gap: 24px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    margin-bottom: 24px;
+
+    &--single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__video,
+  &__takeaway,
+  &__content {
+    background-color: #fff;
+    border: 1.5px solid #d8e7e3;
+    border-radius: var(--fu-radius-card);
+  }
+
+  &__video {
+    align-self: start;
+    overflow: hidden;
+    padding: 12px;
+
+    ::ng-deep .container {
+      border-radius: 18px;
+      max-height: none;
+      max-width: none;
+    }
+  }
+
+  &__takeaway {
+    padding: 20px 24px;
+
+    h2 {
+      align-items: center;
+      color: var(--fu-deep-teal);
+      display: flex;
+      font-family: var(--fu-font-head);
+      font-size: 20px;
+      gap: 10px;
+      margin: 0 0 10px;
+    }
+
+    ul {
+      color: var(--fu-deep-teal);
+      display: grid;
+      font-size: 16px;
+      gap: 8px;
+      line-height: 1.4;
+      list-style: disc;
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li::marker {
+      color: var(--fu-deep-teal);
+    }
+  }
+
+  &__ai {
+    border-top: 1px solid #e2eeea;
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+
+  &__ai-label {
+    align-items: center;
+    color: var(--fu-ai);
+    display: flex;
+    font-size: 14px;
+    font-weight: 800;
+    gap: 6px;
+    margin: 0 0 10px;
+  }
+
+  &__ai-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__chip {
+    align-items: center;
+    background: #fff;
+    border: 1.5px solid #d9d0f2;
+    border-radius: 999px;
+    color: var(--fu-ai);
+    cursor: pointer;
+    display: flex;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 7px 14px;
+    transition: background-color 0.15s;
+    white-space: nowrap;
+
+    &:hover,
+    &--active {
+      background: #f1ecfc;
+    }
+
+    &--active {
+      border-color: var(--fu-ai);
+    }
+  }
+
+  &__ai-answer {
+    background: #f7f4fd;
+    border-radius: 14px;
+    margin-top: 12px;
+    padding: 12px 14px;
+
+    ul {
+      color: #1a1f21;
+      display: grid;
+      font-size: 15px;
+      gap: 6px;
+      line-height: 1.4;
+      list-style: disc;
+      margin: 0;
+      padding-left: 18px;
+    }
   }
 
   &__content {
-    background-color: #fff;
-    border: 1.5px solid #d5e6e2;
-    border-radius: var(--fu-radius-card);
     padding: 32px;
 
     quill-view-html {
@@ -29,25 +220,78 @@
       ::ng-deep .ql-editor {
         font-family: var(--fu-font-body);
         padding: 0;
+
+        h2 {
+          font-family: var(--fu-font-head);
+          font-size: 22px;
+          margin: 28px 0 10px;
+        }
+
+        h2:first-child {
+          margin-top: 0;
+        }
+
+        p {
+          margin: 0 0 12px;
+        }
+
+        ul {
+          margin: 0 0 18px;
+          padding-left: 22px;
+        }
+
+        li {
+          list-style: disc;
+          margin-bottom: 6px;
+          padding-left: 0;
+        }
+
+        li::before {
+          content: none;
+        }
+
+        s {
+          color: var(--fu-try-again);
+        }
       }
     }
   }
 
-  app-loader {
-    left: 50%;
-    position: absolute;
-    top: 42%;
-    transform: translate(-50%, -50%);
+  &__body {
+    align-items: start;
+    background: #f7fcfa;
+    border: 1.5px solid #d8e7e3;
+    border-radius: var(--fu-radius-card);
+    display: grid;
+    gap: 40px;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    padding: 32px;
+
+    &--single {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lesson__content {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+    }
   }
 
-  app-quiz-journey {
-    display: block;
-    margin-top: 24px;
+  &__infographic {
+    position: sticky;
+    top: 24px;
+
+    img {
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgb(7 63 73 / 12%);
+      display: block;
+      height: auto;
+      width: 100%;
+    }
   }
-}
 
-
-.lesson {
   &__practice {
     margin: 0 auto;
     max-width: 800px;
@@ -72,6 +316,7 @@
     small {
       color: #bfe0da;
     }
+
   }
 
   &__test-title {
@@ -79,5 +324,51 @@
     font-family: var(--fu-font-head);
     font-size: 22px;
     margin: 28px 0 16px;
+  }
+
+  app-loader {
+    left: 50%;
+    position: absolute;
+    top: 42%;
+    transform: translate(-50%, -50%);
+  }
+
+  app-quiz-journey {
+    display: block;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 860px) {
+    &__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__content {
+      padding: 22px;
+    }
+
+    &__body {
+      gap: 24px;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 20px;
+    }
+
+    &__infographic {
+      order: -1;
+      position: static;
+    }
+  }
+}
+
+.ai-thinking {
+  animation: ai-pulse 1.2s ease-in-out infinite;
+  color: var(--fu-ai);
+  font-weight: 700;
+  margin: 0;
+}
+
+@keyframes ai-pulse {
+  50% {
+    opacity: 0.45;
   }
 }

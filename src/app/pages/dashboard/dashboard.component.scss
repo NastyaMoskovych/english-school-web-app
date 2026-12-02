@@ -37,8 +37,8 @@
   &__continue,
   &__start {
     align-items: center;
-    background: linear-gradient(120deg, #e4f7f1, #f4fbf8);
-    border: 1.5px solid #d5e6e2;
+    background: linear-gradient(120deg, #d3eee4, #e6f6f0);
+    border: 1.5px solid #bcd9cf;
     border-radius: 28px;
     display: flex;
     gap: 16px;
@@ -53,15 +53,26 @@
       width: 40%;
     }
 
-    .dash__cover {
-      align-self: stretch;
-      border-radius: 20px 20px 0 0;
-      height: auto;
-      margin: 0 24px -1px 0;
+    .dash__soon {
+      align-self: center;
+      margin: 16px 24px 16px 0;
       max-width: 300px;
+      width: 36%;
+    }
+
+    .dash__cover {
+      align-self: center;
+      aspect-ratio: 1;
+      background: #fff;
+      border: 5px solid #fff;
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgb(7 63 73 / 18%);
+      height: auto;
+      margin: 22px 28px 22px 0;
+      max-width: 270px;
       object-fit: cover;
       object-position: top;
-      width: 36%;
+      width: 34%;
     }
 
     h2 {
@@ -74,7 +85,7 @@
     }
 
     p {
-      color: var(--fu-text-muted);
+      color: #3f5f63;
       margin: 0 0 20px;
       max-width: 380px;
     }
@@ -180,7 +191,7 @@
 
 .tile {
   background: #fff;
-  border: 1.5px solid #d5e6e2;
+  border: 1.5px solid #d8e7e3;
   border-radius: 18px;
   color: var(--fu-deep-teal);
   display: flex;
@@ -222,7 +233,7 @@
 
 .card {
   background: #fff;
-  border: 1.5px solid #d5e6e2;
+  border: 1.5px solid #d8e7e3;
   border-radius: var(--fu-radius-card);
   padding: 24px;
 

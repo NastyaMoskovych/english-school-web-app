@@ -37,6 +37,24 @@
           }}
         </p>
       </div>
+      @if (showSummary) {
+        <section class="ai-summary" aria-live="polite">
+          <h4 class="ai-summary__title">
+            <app-icon name="sparkle" size="18" />
+            {{ 'ai.summary.title' | translate }}
+          </h4>
+          @if (summary$ | async; as summary) {
+            <p class="ai-summary__headline">{{ summary.headline }}</p>
+            <ul>
+              @for (point of summary.points; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          } @else {
+            <p class="ai-thinking">{{ 'ai.thinking' | translate }}</p>
+          }
+        </section>
+      }
     } @else {
       <div class="text-center">
         <span

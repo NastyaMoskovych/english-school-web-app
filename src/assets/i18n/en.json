@@ -477,6 +477,11 @@
     },
     "next": {
       "title": "Next in your plan"
+    },
+    "noLessons": {
+      "title": "Lessons for this level are coming soon",
+      "text": "We are preparing lessons for this level. Meanwhile, you can review lessons from the levels below.",
+      "cta": "Open my learning"
     }
   },
   "progress": {
@@ -494,6 +499,25 @@
   "lesson": {
     "practiceTitle": "Practise this lesson",
     "practiceSub": "Flashcards, quiz and more",
-    "testTitle": "Lesson test"
+    "testTitle": "Lesson test",
+    "tabs": {
+      "lesson": "Lesson",
+      "practice": "Practice"
+    },
+    "takeaway": "Key takeaway",
+    "openImage": "Open full size"
+  },
+  "ai": {
+    "label": "Ask AI about this",
+    "thinking": "Thinking…",
+    "modes": {
+      "simpler": "Explain simpler",
+      "ukrainian": "Пояснити українською",
+      "example": "Another example",
+      "quiz": "Quiz me"
+    },
+    "summary": {
+      "title": "Your AI takeaway"
+    }
   }
 }
